@@ -77,6 +77,19 @@ function scan(){
  document.getElementById('history').innerHTML='EUR/USD CALL 92% | BTC PUT 87% | NASDAQ CALL 84% | GOLD WAIT 53%<br>اليوم: 4 | الأسبوع: 4 | الشهر: 4';
  try{let a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=');a.play()}catch(e){}
 }
+ async function analyze(){
+ let a=document.getElementById('asset').value;
+ let tf=document.getElementById('tf').value;
+ let key=localStorage.getItem('groq_key');
+ document.getElementById('analysis').innerHTML='<div class="box">⏳ كيحلل...</div>';
+ if(!key){alert('حط المفتاح أولا');return;}
+ try{
+  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'user',content:`حلل ${a} فريم ${tf} كمتداول محترف. جاوب بالعربية: CALL او PUT او WAIT، نسبة التوافق، و 3 اسباب.`}]} )});
+  let j=await r.json();
+  if(j.error){document.getElementById('analysis').innerHTML='<div class="box">❌ خطأ Groq: '+j.error.message+'</div>';return;}
+  document.getElementById('analysis').innerHTML='<div class="box" style="white-space:pre-line">'+j.choices[0].message.content+'</div>';
+ }catch(e){document.getElementById('analysis').innerHTML='<div class="box">❌ خطأ اتصال: '+e.message+'</div>'}
+ }
 function calc(){
  let c=parseFloat(document.getElementById('capital').value||1000);
  let r=parseFloat(document.getElementById('risk').value||2);
