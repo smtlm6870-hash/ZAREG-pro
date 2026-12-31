@@ -84,7 +84,7 @@ function scan(){
  document.getElementById('analysis').innerHTML='<div class="box">⏳ كيحلل...</div>';
  if(!key){alert('حط المفتاح أولا');return;}
  try{
-  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'user',content:`حلل ${a} فريم ${tf} كمتداول محترف. جاوب بالعربية: CALL او PUT او WAIT، نسبة التوافق، و 3 اسباب.`}]} )});
+  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-20b',messages:[{role:'user',content:`حلل ${a} فريم ${tf} كمتداول محترف. جاوب بالعربية: CALL او PUT او WAIT، نسبة التوافق، و 3 اسباب.`}]} )});
   let j=await r.json();
   if(j.error){document.getElementById('analysis').innerHTML='<div class="box">❌ خطأ Groq: '+j.error.message+'</div>';return;}
   document.getElementById('analysis').innerHTML='<div class="box" style="white-space:pre-line">'+j.choices[0].message.content+'</div>';
