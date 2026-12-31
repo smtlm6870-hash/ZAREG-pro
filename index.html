@@ -77,12 +77,18 @@ function scan(){
  document.getElementById('history').innerHTML='EUR/USD CALL 92% | BTC PUT 87% | NASDAQ CALL 84% | GOLD WAIT 53%<br>اليوم: 4 | الأسبوع: 4 | الشهر: 4';
  try{let a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=');a.play()}catch(e){}
 }
-function analyze(){
+async function analyze(){
  let a=document.getElementById('asset').value;
  let tf=document.getElementById('tf').value;
- let sig=Math.random()>0.5?'CALL':'PUT';
- let conf=Math.floor(78+Math.random()*18);
- document.getElementById('analysis').innerHTML=`<div class="box"><b style="font-size:22px" class="${sig.toLowerCase()}">${sig} - ${conf}%</b><br>الأصل: ${a} | الفريم: ${tf}<br>وقت الدخول: الآن - نافذة 15 دقيقة<br>السعر المرجعي: وقت التحليل<br>RSI: 62% | MACD: 71% | EMA: 68% | الشموع: 75%<br>النسبة الإجمالية: ${conf}%<br>أسباب: توافق المؤشرات + اتجاه الجلسة النشطة<br>⚠️ تحذير: لا تدخل عكس الاتجاه<br>TP: +30 نقطة | SL: -15 نقطة<br>نوع التداول: ${conf>85?'Scalping':'1 Day'}</div>`;
+ let key=localStorage.getItem('groq_key');
+ document.getElementById('analysis').innerHTML='<div class="box">⏳ Groq AI كيحلل... تسنى شوية...</div>';
+ if(!key){alert('حط المفتاح أولا');return;}
+ try{
+  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'user',content:`حلل ${a} فريم ${tf} كمتداول محترف. جاوب بالعربية: CALL او PUT او WAIT، نسبة التوافق، TP و SL، و 3 اسباب.`}]} )});
+  let j=await r.json();
+  let txt=j.choices[0].message.content;
+  document.getElementById('analysis').innerHTML='<div class="box" style="white-space:pre-line">'+txt+'</div>';
+ }catch(e){document.getElementById('analysis').innerHTML='<div class="box">❌ خطأ: تأكد من المفتاح والانترنت</div>'}
 }
 function calc(){
  let c=parseFloat(document.getElementById('capital').value||1000);
