@@ -84,7 +84,7 @@ async function analyze(){
  document.getElementById('analysis').innerHTML='<div class="box">⏳ Groq AI كيحلل... تسنى شوية...</div>';
  if(!key){alert('حط المفتاح أولا');return;}
  try{
-  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'user',content:`حلل ${a} فريم ${tf} كمتداول محترف. جاوب بالعربية: CALL او PUT او WAIT، نسبة التوافق، TP و SL، و 3 اسباب.`}]} )});
+  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'user',content:`حلل ${a} فريم ${tf} كمتداول محترف. جاوب بالعربية: CALL او PUT او WAIT، نسبة التوافق، TP و SL، و 3 اسباب.`}]} )});
   let j=await r.json();
   let txt=j.choices[0].message.content;
   document.getElementById('analysis').innerHTML='<div class="box" style="white-space:pre-line">'+txt+'</div>';
