@@ -31,7 +31,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;borde
 <button class="btn" onclick="scan()">ابدأ الفحص SCAN</button>
 <div id="scanResult"></div>
 <div class="small">يفحص، يرتب من الأقوى للأضعف، يقترح Scalping أو 1 Day، ويعطي WAIT عند غياب فرصة</div></div>
-
+<!-- API SETTINGS -->
+<div class="card"><h3>🔑 إعدادات AI</h3>
+<input id="groqKey" type="password" placeholder="حط هنا مفتاح Groq gsk_...">
+<button class="btn btn2" onclick="saveKey()">حفظ المفتاح في هاتفي فقط</button>
+<div id="keyStatus" class="small">المفتاح غير محفوظ - سيتم حفظه في هاتفك فقط</div></div>
+<script>
+function saveKey(){let k=document.getElementById('groqKey').value;localStorage.setItem('groq_key',k);document.getElementById('keyStatus').innerHTML='✅ تم حفظ المفتاح في هاتفك';alert('تم الحفظ!');}
+if(localStorage.getItem('groq_key')){document.getElementById('keyStatus').innerHTML='✅ المفتاح محفوظ في هاتفك'}
+</script>
 <!-- MANUAL -->
 <div class="card"><h3>📸 MANUAL ANALYSIS</h3>
 <label>ارسل Screenshot للشارت</label><input type="file" accept="image/*">
