@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAREG V5.9 - FIXED</title>
+<title>ZAREG V6 - FINAL</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#fff;font-family:system-ui;padding:12px}
 .card{background:#111a33;border:1px solid #2a3a6a;border-radius:14px;padding:14px;margin-bottom:12px}
@@ -24,16 +24,16 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:900;font-
 </style>
 </head>
 <body>
-<h1>👑 ZAREG V5.9 - FIXED</h1>
+<h1>👑 ZAREG V6 - FINAL</h1>
 
 <div class="card">
 <h3>🔑 مفاتيح API</h3>
 <label>Groq API Key</label>
-<input type="password" id="keyGroq" placeholder="gsk_..." oninput="autoSave()">
+<input type="text" id="keyGroq" placeholder="gsk_..." autocomplete="off" oninput="autoSave()" onpaste="setTimeout(autoSave,100)">
 <label>Gemini API Key</label>
-<input type="password" id="keyGemini" placeholder="AIza..." oninput="autoSave()">
+<input type="text" id="keyGemini" placeholder="AIza..." autocomplete="off" oninput="autoSave()" onpaste="setTimeout(autoSave,100)">
 <p>Status: <span id="keyStatus">- / 2</span></p>
-<button class="btn-gold" onclick="saveKeys()">💾 حفظ</button>
+<button class="btn-gold" onclick="saveKeys()">💾 حفظ - ورك هنا بعد اللصق</button>
 <div class="row">
 <button class="btn-blue" onclick="testKey('groq')">TEST GROQ</button>
 <button class="btn-blue" onclick="testKey('gemini')">TEST GEMINI</button>
@@ -43,7 +43,7 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:900;font-
 <div class="card">
 <h3>📊 تحليل سريع</h3>
 <label>العملة / الزوج</label>
-<input id="symbol" value="EUR/USD">
+<input id="symbol" value="EUR/USD" autocomplete="off">
 <label>الفريم</label>
 <select id="tf"><option>M5</option><option selected>M15</option><option>H1</option><option>H4</option></select>
 <button class="btn-green" onclick="analyze()">🚀 حلل - سريع</button>
@@ -62,11 +62,20 @@ function updateKeyStatus(){
   document.getElementById('keyStatus').innerText='✅ '+c+' / 2';
 }
 function autoSave(){
-  localStorage.setItem('groq_key',document.getElementById('keyGroq').value.trim());
-  localStorage.setItem('gemini_key',document.getElementById('keyGemini').value.trim());
+  let g=document.getElementById('keyGroq').value.trim();
+  let m=document.getElementById('keyGemini').value.trim();
+  if(g && g.length>10) localStorage.setItem('groq_key',g);
+  if(m && m.length>10) localStorage.setItem('gemini_key',m);
   updateKeyStatus();
 }
-function saveKeys(){autoSave();alert('تحفظو ✅ - '+document.getElementById('keyStatus').innerText);}
+function saveKeys(){
+  let g=document.getElementById('keyGroq').value.trim();
+  let m=document.getElementById('keyGemini').value.trim();
+  if(g) localStorage.setItem('groq_key',g);
+  if(m) localStorage.setItem('gemini_key',m);
+  updateKeyStatus();
+  alert('تحفظو ✅ - '+document.getElementById('keyStatus').innerText+'\nGroq: '+g.length+' حرف\nGemini: '+m.length+' حرف');
+}
 function loadKeys(){
   document.getElementById('keyGroq').value=getK('groq_key');
   document.getElementById('keyGemini').value=getK('gemini_key');
@@ -76,6 +85,7 @@ function withTimeout(p,ms,name){
   return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(name+' تعطل - Timeout')),ms))]);
 }
 async function testKey(which){
+  autoSave();
   let key='',url='',opt={};
   if(which==='groq'){
     key=getK('groq_key');
@@ -87,8 +97,8 @@ async function testKey(which){
     url='https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent?key='+key;
     opt={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Say Hi'}]}]})};
   }
-  if(!key){alert('دخل المفتاح ديال '+which+' عاد TEST');return;}
-  document.getElementById('result').innerText='كنجرب '+which+'...';
+  if(!key){alert('المفتاح خاوي! مسح الخانة و عاود لصق المفتاح و ورك حفظ');return;}
+  document.getElementById('result').innerText='كنجرب '+which+'... طول المفتاح: '+key.length;
   try{
     let r=await fetch(url,opt);
     let t=await r.text();
@@ -101,7 +111,7 @@ async function callGemini(prompt){
   if(!r.ok) throw new Error('Gemini '+r.status);
   let j=await r.json();
   let txt=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
-  if(!txt.trim()) throw new Error('Gemini بلا جواب - '+JSON.stringify(j).slice(0,200));
+  if(!txt.trim()) throw new Error('Gemini بلا جواب');
   return txt;
 }
 async function callGroq(prompt){
@@ -110,7 +120,7 @@ async function callGroq(prompt){
   let j=await r.json();
   let m=j.choices?.[0]?.message||{};
   let txt=(m.content||'').trim() || (m.reasoning||'').trim() || (j.choices?.[0]?.text||'').trim();
-  if(!txt) throw new Error('Groq بلا جواب - '+JSON.stringify(j).slice(0,300));
+  if(!txt) throw new Error('Groq بلا جواب');
   return txt;
 }
 function esc(s){return s.replace(/</g,'&lt;');}
@@ -143,10 +153,11 @@ function verdictOf(gTxt,qTxt,gOk,qOk){
   return '❌ بجوج وقفو - عاود حاول';
 }
 async function analyze(){
+  autoSave();
   let sym=document.getElementById('symbol').value;
   let tf=document.getElementById('tf').value;
   let prompt='حلل '+sym+' فريم '+tf+'. جاوب فقط:\nاتجاه: BUY او SELL\nدخول: ...\nTP: ...\nSL: ...\nنسبة: ...%\nسبب: سطر واحد';
-  if(!getK('gemini_key') && !getK('groq_key')){alert('دخل مفتاح عاد حلل');return;}
+  if(!getK('gemini_key') && !getK('groq_key')){alert('المفاتيح خاويين! عاود لصقهم و ورك حفظ');return;}
   let box=document.getElementById('result');
   let gTxt='⏳ كيجاوب...', qTxt='⏳ كيجاوب...';
   let gDone=false, qDone=false, gOk=false, qOk=false;
@@ -156,4 +167,13 @@ async function analyze(){
   }
   render();
   if(getK('gemini_key')){
-    withTimeout(callGemini(prompt),30000,'Gemini').then(t=>{gTxt=t;gOk=true;g
+    withTimeout(callGemini(prompt),30000,'Gemini').then(t=>{gTxt=t;gOk=true;gDone=true;render();}).catch(e=>{gTxt='❌ '+e.message;gOk=false;gDone=true;render();});
+  } else {gTxt='ما كاينش مفتاح';gOk=false;gDone=true;render();}
+  if(getK('groq_key')){
+    withTimeout(callGroq(prompt),30000,'Groq').then(t=>{qTxt=t;qOk=true;qDone=true;render();}).catch(e=>{qTxt='❌ '+e.message;qOk=false;qDone=true;render();});
+  } else {qTxt='ما كاينش مفتاح';qOk=false;qDone=true;render();}
+}
+loadKeys();
+</script>
+</body>
+</html>
