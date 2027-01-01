@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAREG V5.7 - FAST DUAL AI</title>
+<title>ZAREG V5.8 - FAST DUAL AI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#fff;font-family:system-ui;padding:12px}
 .card{background:#111a33;border:1px solid #2a3a6a;border-radius:14px;padding:14px;margin-bottom:12px}
@@ -24,7 +24,7 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:900;font-
 </style>
 </head>
 <body>
-<h1>👑 ZAREG V5.7 - FAST</h1>
+<h1>👑 ZAREG V5.8 - FAST</h1>
 
 <div class="card">
 <h3>🔑 مفاتيح API</h3>
@@ -113,16 +113,33 @@ async function callGroq(prompt){
   return txt;
 }
 function esc(s){return s.replace(/</g,'&lt;');}
-function verdictOf(a,b){
-  let buyA=(a.toUpperCase().match(/BUY/g)||[]).length;
-  let sellA=(a.toUpperCase().match(/SELL/g)||[]).length;
-  let buyB=(b.toUpperCase().match(/BUY/g)||[]).length;
-  let sellB=(b.toUpperCase().match(/SELL/g)||[]).length;
-  let buy=buyA+buyB, sell=sellA+sellB;
-  if(buy>0 && sell===0) return '✅ الإتفاق: BUY - بزوج متافقين';
-  if(sell>0 && buy===0) return '✅ الإتفاق: SELL - بزوج متافقين';
-  if(buy>0 && sell>0) return '⚠️ تعارض: واحد قال BUY و الآخر SELL - ما تدخلش';
-  return '❓ ما بانتش إشارة واضحة';
+function dirOf(t){
+  if(!t || t.startsWith('❌') || t.startsWith('⏳') || t.startsWith('ما كاينش')) return null;
+  let u=t.toUpperCase();
+  let b=(u.match(/BUY/g)||[]).length, s=(u.match(/SELL/g)||[]).length;
+  if(b>0 && s===0) return 'BUY';
+  if(s>0 && b===0) return 'SELL';
+  if(b>0 && s>0) return b>=s ? 'BUY' : 'SELL';
+  return null;
+}
+function verdictOf(gTxt,qTxt,gOk,qOk){
+  if(gOk && qOk){
+    let dg=dirOf(gTxt), dq=dirOf(qTxt);
+    if(dg && dq && dg===dq) return '✅ الإتفاق: '+dg+' - بزوج متافقين';
+    if(dg && dq && dg!==dq) return '⚠️ تعارض: Gemini قال '+dg+' و Groq قال '+dq+' - ما تدخلش';
+    if(dg && !dq) return '⚠️ Gemini قال '+dg+' - Groq ما بانتش ليه إشارة';
+    if(!dg && dq) return '⚠️ Groq قال '+dq+' - Gemini ما بانتش ليه إشارة';
+    return '❓ ما بانتش إشارة واضحة';
+  }
+  if(gOk && !qOk){
+    let dg=dirOf(gTxt);
+    return dg ? '⚠️ Gemini فقط خدام: '+dg+' - Groq وقف' : '⚠️ Gemini فقط خدام - بلا إشارة واضحة';
+  }
+  if(!gOk && qOk){
+    let dq=dirOf(qTxt);
+    return dq ? '⚠️ Groq فقط خدام: '+dq+' - Gemini وقف (503)' : '⚠️ Groq فقط خدام - بلا إشارة واضحة';
+  }
+  return '❌ بجوج وقفو - عاود حاول';
 }
 async function analyze(){
   let sym=document.getElementById('symbol').value;
@@ -131,18 +148,18 @@ async function analyze(){
   if(!getK('gemini_key') && !getK('groq_key')){alert('دخل مفتاح عاد حلل');return;}
   let box=document.getElementById('result');
   let gTxt='⏳ كيجاوب...', qTxt='⏳ كيجاوب...';
-  let gDone=false, qDone=false;
+  let gDone=false, qDone=false, gOk=false, qOk=false;
   function render(){
-    let v=(gDone&&qDone)?'<div class="verdict">'+verdictOf(gTxt,qTxt)+'</div>':'<div style="text-align:center;color:#aaa;margin-top:8px">كنتسنى الآخر...</div>';
+    let v=(gDone&&qDone)?'<div class="verdict">'+verdictOf(gTxt,qTxt,gOk,qOk)+'</div>':'<div style="text-align:center;color:#aaa;margin-top:8px">كنتسنى الآخر...</div>';
     box.innerHTML='<div class="dual"><div><h4>🤖 Gemini</h4>'+esc(gTxt)+'</div><div><h4>⚡ Groq</h4>'+esc(qTxt)+'</div></div>'+v;
   }
   render();
   if(getK('gemini_key')){
-    withTimeout(callGemini(prompt),15000,'Gemini').then(t=>{gTxt=t;gDone=true;render();}).catch(e=>{gTxt='❌ '+e.message;gDone=true;render();});
-  } else {gTxt='ما كاينش مفتاح';gDone=true;render();}
+    withTimeout(callGemini(prompt),15000,'Gemini').then(t=>{gTxt=t;gOk=true;gDone=true;render();}).catch(e=>{gTxt='❌ '+e.message;gOk=false;gDone=true;render();});
+  } else {gTxt='ما كاينش مفتاح';gOk=false;gDone=true;render();}
   if(getK('groq_key')){
-    withTimeout(callGroq(prompt),15000,'Groq').then(t=>{qTxt=t;qDone=true;render();}).catch(e=>{qTxt='❌ '+e.message;qDone=true;render();});
-  } else {qTxt='ما كاينش مفتاح';qDone=true;render();}
+    withTimeout(callGroq(prompt),15000,'Groq').then(t=>{qTxt=t;qOk=true;qDone=true;render();}).catch(e=>{qTxt='❌ '+e.message;qOk=false;qDone=true;render();});
+  } else {qTxt='ما كاينش مفتاح';qOk=false;qDone=true;render();}
 }
 loadKeys();
 </script>
