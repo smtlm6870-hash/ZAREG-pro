@@ -129,4 +129,50 @@ renderSessions(); setInterval(renderSessions,30000);
 async function askGroq(asset, tf, market){
  let key=getKey(); if(!key) throw new Error('حط المفتاح أولا');
  let prompt=`You are a professional trading analyst. Analyze ${asset} (${market}) on timeframe ${tf} for binary / scalping trading. Use RSI, MACD, EMA, Bollinger, candlestick patterns, support/resistance, session. Return ONLY JSON: {"signal":"CALL or PUT or WAIT","confidence":0-100,"reason":"short arabic reason","tp":"...","sl":"...","entry":"...","style":"Scalping or 1 Day"}`;
- let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/g
+ let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-20b',messages:[{role:'user',content:prompt}],temperature:0.3,max_tokens:600})});
+ let d=await r.json(); if(d.error) throw new Error(d.error.message);
+ let txt=d.choices[0].message.content; let m=txt.match(/\{[\s\S]*\}/); return JSON.parse(m[0]);
+}
+function saveHist(a,s,c){let h=JSON.parse(localStorage.getItem('hist')||'[]');h.unshift({a,s,c,t:new Date().toLocaleString('ar-MA')});localStorage.setItem('hist',JSON.stringify(h.slice(0,20)));renderHist();}
+function renderHist(){let h=JSON.parse(localStorage.getItem('hist')||'[]');document.getElementById('history').innerHTML=h.length?h.map(x=>`<div class="asset"><span>${x.a} - ${x.s}</span><b>${x.c}%</b><span class="small">${x.t}</span></div>`).join(''):'<div class="small">لا توجد إشارات بعد</div>';}
+function clearHistory(){localStorage.removeItem('hist');renderHist();}
+renderHist();
+
+async function startScan(){
+ let f=document.getElementById('marketFilter').value;
+ let tf=document.getElementById('scanTF').value;
+ let list=ASSETS.filter(a=>f=='all'||a.market==f);
+ document.getElementById('scanStatus').innerText='⏳ جاري فحص '+list.length+' أصل بالـ AI... (30 ثانية)';
+ document.getElementById('scanResults').innerHTML='';
+ let results=[];
+ for(let a of list){
+   try{let res=await askGroq(a.name,tf,a.market);results.push({...a,...res});document.getElementById('scanStatus').innerText=`تم فحص ${results.length}/${list.length}...`;saveHist(a.name,res.signal,res.confidence);}
+   catch(e){results.push({name:a.name,market:a.market,signal:'WAIT',confidence:0,reason:e.message});}
+ }
+ results.sort((a,b)=>b.confidence-a.confidence);
+ document.getElementById('scanResults').innerHTML=results.map(r=>{
+   let cls=r.signal=='CALL'?'green':r.signal=='PUT'?'red':'gray';
+   return `<div class="asset"><div><b>${r.name}</b><div class="small">${r.market} | ${r.style||''} | ${r.reason||''}</div></div><div style="text-align:left"><span class="badge ${cls}">${r.signal}</span><div class="big">${r.confidence}%</div></div></div>`;
+ }).join('');
+ document.getElementById('scanStatus').innerText='✅ تم الفحص - مرتب من الأقوى للأضعف';
+ // sound
+ try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();o.connect(ctx.destination);o.start();setTimeout(()=>o.stop(),400);}catch(e){}
+}
+
+async function analyzeManual(){
+ let asset=document.getElementById('mAsset').value, tf=document.getElementById('mTF').value, dur=document.getElementById('mDur').value;
+ document.getElementById('manualResult').innerHTML='⏳ جاري التحليل...';
+ try{let res=await askGroq(asset,tf,document.getElementById('mMarket').value);
+  let cls=res.signal=='CALL'?'green':res.signal=='PUT'?'red':'gray';
+  document.getElementById('manualResult').innerHTML=`<div style="text-align:center"><span class="badge ${cls}" style="font-size:18px;padding:8px 20px">${res.signal}</span><div class="big" style="margin:8px 0">التوافق: ${res.confidence}%</div><div>المدة: ${dur} | الأسلوب: ${res.style||''}</div><div>الدخول: ${res.entry||''}</div><div>TP: ${res.tp||''} | SL: ${res.sl||''}</div><p>${res.reason||''}</p></div>`;
+  saveHist(asset,res.signal,res.confidence);
+ }catch(e){document.getElementById('manualResult').innerHTML='❌ '+e.message;}
+}
+function calcCapital(){
+ let c=+document.getElementById('capital').value, r=+document.getElementById('risk').value;
+ let riskAmt=c*r/100;
+ document.getElementById('calcResult').innerHTML=`رأس المال: $${c} | المخاطرة: ${r}% = $${riskAmt.toFixed(2)} لكل صفقة<br>مبلغ الصفقة المقترح: $${(riskAmt*2).toFixed(2)} | لا تخاطر بأكثر من ${r}% في صفقة واحدة`;
+}
+</script>
+</body>
+</html>
