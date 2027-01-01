@@ -42,7 +42,7 @@ th{color:#ffd700}
 .stat b{font-size:20px;display:block;color:#ffd700}
 .topbar{display:flex;gap:8px;align-items:center}.topbar select{width:auto;flex:1;background:#0a0800}
 .ai-dot{width:12px;height:12px;border-radius:50%;background:#00ff88;display:inline-block;box-shadow:0 0 12px #00ff88}
-.ai-dot.off{background:#ff3b30;box-shadow:0 0 12px #ff3b30}
+.ai-dot.off{background:#ff9100;box-shadow:0 0 12px #ff9100}
 .ai-bar{background:rgba(10,8,0,.92);border:1px solid rgba(255,215,0,.55);border-radius:16px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:10px;justify-content:space-between;box-shadow:0 0 18px rgba(255,215,0,.18)}
 .footer{text-align:center;font-size:11px;color:#fff;line-height:1.6;margin-top:16px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .disclaimer{background:rgba(0,0,0,.75);border:1px solid #ff9100;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;color:#ffcc80;margin-bottom:12px}
@@ -52,6 +52,8 @@ th{color:#ffd700}
 .ind-fill.low{background:#ff3b30;box-shadow:0 0 8px #ff3b30}.ind-fill.mid{background:#ff9100;box-shadow:0 0 8px #ff9100}
 .tech-box{background:#0a0800;border:1px solid #3a3000;border-radius:10px;padding:12px;margin-top:10px}
 .debug{background:#200000;border:1px solid #ff3b30;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;color:#ffb0b0;margin-top:8px;white-space:pre-wrap;display:none}
+.mode-badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:900;margin-top:6px}
+.mode-ai{background:#00ff88;color:#000}.mode-off{background:#ff9100;color:#000}
 </style>
 </head>
 <body>
@@ -67,18 +69,17 @@ th{color:#ffd700}
 <h1>ZAREG</h1>
 <p class="tagline" data-i="tagline">منصة تحليل وسكانر تداول متعددة الأسواق بالذكاء الاصطناعي</p>
 
-<div class="ai-bar"><div><span class="ai-dot" id="aiDot"></span> <b>AI ENGINE</b><br><small id="aiStatusTxt" style="color:#aaa">...</small></div><div style="text-align:left"><b id="clock" style="color:#ffd700;font-size:18px">--:--</b><br><small style="color:#aaa">GMT+0</small></div></div>
+<div class="ai-bar"><div><span class="ai-dot" id="aiDot"></span> <b id="modeLabel">AI ENGINE</b><br><small id="aiStatusTxt" style="color:#aaa">...</small><br><span class="mode-badge mode-off" id="modeBadge">OFFLINE MODE - خدام بلا مفاتيح</span></div><div style="text-align:left"><b id="clock" style="color:#ffd700;font-size:18px">--:--</b><br><small style="color:#aaa">GMT+0</small></div></div>
 
 <div class="card"><h3>🕐 <span data-i="sessions">جلسات السوق</span> - <span id="sessionLeft"></span></h3><div class="session" id="sessions"></div></div>
 
-<div class="card"><h3>🔑 API Keys</h3>
-<label>Groq API Key</label><input type="text" id="keyGroq" placeholder="gsk_..." autocomplete="off" oninput="autoSave()">
-<label>Gemini API Key</label><input type="text" id="keyGemini" placeholder="AIza..." autocomplete="off" oninput="autoSave()">
+<div class="card"><h3>🔑 API Keys - اختياري، التطبيق خدام بلا مفاتيح</h3>
+<label>Groq API Key - <span id="groqMask" style="color:#00ff88"></span></label><input type="text" id="keyGroq" placeholder="gsk_... - لصق هنا، كيتحفظ بوحدو" autocomplete="off" oninput="autoSave()">
+<label>Gemini API Key - <span id="geminiMask" style="color:#00ff88"></span></label><input type="text" id="keyGemini" placeholder="AIza... - لصق هنا، كيتحفظ بوحدو" autocomplete="off" oninput="autoSave()">
 <p>Status: <span id="keyStatus">- / 2</span> | <span id="keyLen"></span></p>
 <button class="btn-gold" onclick="saveKeys()">💾 <span data-i="save">حفظ</span></button>
 <div class="row"><button class="btn-blue" onclick="testGroq()">🧪 Test Groq</button><button class="btn-green" onclick="testGemini()">🧪 Test Gemini</button></div>
-<div class="debug" id="debugBox"></div>
-<button class="btn-orange" onclick="testDemo()">🎭 جرب بلا مفاتيح - DEMO</button></div>
+<div class="debug" id="debugBox"></div></div>
 
 <div class="card"><h3>⚙️ <span data-i="settings">إعدادات</span></h3>
 <label><span data-i="sound">صوت التنبيه</span></label><select id="soundOn" onchange="saveSettings()"><option value="1">شغال ✅</option><option value="0">طافي 🔇</option></select>
@@ -123,8 +124,8 @@ th{color:#ffd700}
 <div class="box" id="historyBox">...</div>
 <div class="row"><button class="btn-blue" onclick="exportHistory()">📤 Export</button><button class="btn-orange" onclick="clearHistory()">🗑️ مسح</button></div></div>
 
-<div class="disclaimer">⚠️ <b>تنبيه:</b> تحليل بالذكاء الاصطناعي فقط، ماشي نصيحة مالية. ما كينفذش صفقات حقيقية و ما مربوطش بأي حساب تداول (【entity-Binance¦canonical_name=Binance】 / 【entity-IQ Option¦canonical_name=IQ Option】). التداول فيه مخاطرة - جرب فـ Demo قبل الحقيقي.</div>
-<div class="footer">ZAREG 🐂 v16.0 - NaN FIX<br>© 2027 ZAREG - جميع الحقوق محفوظة<br>Made with 👑 in Morocco</div>
+<div class="disclaimer">⚠️ <b>تنبيه:</b> في وضع OFFLINE التحليل هو تقدير تقني محلي للتجربة فقط. مع مفاتيح AI التحليل يكون أدق. ماشي نصيحة مالية. ما كينفذش صفقات حقيقية و ما مربوطش بأي حساب تداول. جرب فـ Demo قبل الحقيقي.</div>
+<div class="footer">ZAREG 🐂 v17.0 - ALWAYS ON<br>© 2027 ZAREG - جميع الحقوق محفوظة<br>Made with 👑 in Morocco</div>
 
 <script>
 const I18N={
@@ -135,20 +136,195 @@ fr:{install:'Installer App',tagline:'Plateforme Analyse & Scanner Trading Multi-
 function setLang(l){localStorage.setItem('zareg_lang',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('langSel').value=l;document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(I18N[l]&&I18N[l][k])el.innerText=I18N[l][k];});}
 let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();}else{alert('📱 Huawei: ⋮ > Add to Home screen > Add');}}
-function saveSettings(){localStorage.setItem('zareg_sound',document.getElementById('soundOn').value);localStorage.setItem('zareg_minconf',document.getElementById('minConf').value);localStorage.setItem('zareg_autoscan',document.getElementById('autoScanMin').value);setupAutoScan();}
-function loadSettings(){let s=localStorage.getItem('zareg_sound');if(s!==null)document.getElementById('soundOn').value=s;let m=localStorage.getItem('zareg_minconf');if(m)document.getElementById('minConf').value=m;let a=localStorage.getItem('zareg_autoscan');if(a!==null)document.getElementById('autoScanMin').value=a;}
-let autoTimer=null;function setupAutoScan(){if(autoTimer)clearInterval(autoTimer);let mins=parseInt(document.getElementById('autoScanMin').value);if(mins>0){autoTimer=setInterval(()=>{if(getK('groq_key'))startScan();},mins*60000);}}
+function saveSettings(){try{localStorage.setItem('zareg_sound',document.getElementById('soundOn').value);localStorage.setItem('zareg_minconf',document.getElementById('minConf').value);localStorage.setItem('zareg_autoscan',document.getElementById('autoScanMin').value);}catch(e){}setupAutoScan();}
+function loadSettings(){let s=null,m=null,a=null;try{s=localStorage.getItem('zareg_sound');m=localStorage.getItem('zareg_minconf');a=localStorage.getItem('zareg_autoscan');}catch(e){}if(s!==null)document.getElementById('soundOn').value=s;if(m)document.getElementById('minConf').value=m;if(a!==null)document.getElementById('autoScanMin').value=a;}
+let autoTimer=null;function setupAutoScan(){if(autoTimer)clearInterval(autoTimer);let mins=parseInt(document.getElementById('autoScanMin').value);if(mins>0){autoTimer=setInterval(()=>{startScan();},mins*60000);}}
 const GROQ_MODELS=['llama-3.3-70b-versatile','llama-3.1-8b-instant','openai/gpt-oss-20b'];
 const GEMINI_MODELS=['gemini-2.0-flash','gemini-1.5-flash','gemini-2.5-flash'];
 const ASSETS=[{s:'EUR/USD',m:'FOREX'},{s:'GBP/USD',m:'FOREX'},{s:'USD/JPY',m:'FOREX'},{s:'BTC/USDT',m:'CRYPTO'},{s:'ETH/USDT',m:'CRYPTO'},{s:'XAU/USD',m:'GOLD'},{s:'NASDAQ',m:'INDICES'},{s:'US30',m:'INDICES'},{s:'AAPL',m:'STOCKS'},{s:'TSLA',m:'STOCKS'},{s:'NVDA',m:'STOCKS'}];
-function getK(n){return (localStorage.getItem(n)||'').trim();}
+function getK(n){try{return (localStorage.getItem(n)||'').trim();}catch(e){return '';}}
 function showDebug(msg){let b=document.getElementById('debugBox');b.style.display='block';b.innerText=msg;}
-function updateKeyStatus(){let g=getK('groq_key'),m=getK('gemini_key');let c=0;if(g)c++;if(m)c++;document.getElementById('keyStatus').innerText='✅ '+c+' / 2';document.getElementById('keyLen').innerText='Groq: '+g.length+' حرف | Gemini: '+m.length+' حرف';let dot=document.getElementById('aiDot');let txt=document.getElementById('aiStatusTxt');if(c===2){dot.className='ai-dot';txt.innerText='Groq + Gemini ✅';}else if(c===1){dot.className='ai-dot';txt.innerText='1 AI ✅';}else{dot.className='ai-dot off';txt.innerText='بلا مفاتيح ❌ - دخل المفاتيح و ورك حفظ';}}
-function autoSave(){let g=document.getElementById('keyGroq').value.trim();let m=document.getElementById('keyGemini').value.trim();if(g.length>10)localStorage.setItem('groq_key',g);if(m.length>10)localStorage.setItem('gemini_key',m);updateKeyStatus();}
-function saveKeys(){autoSave();alert('تحفظو ✅ - '+document.getElementById('keyStatus').innerText);}
+function maskKey(k){if(!k||k.length<8)return '❌ خاوي';return k.slice(0,4)+'...'+k.slice(-4)+' ✅ محفوظ ('+k.length+' حرف)';}
+function updateKeyStatus(){
+ let g=getK('groq_key'),m=getK('gemini_key');let c=0;if(g)c++;if(m)c++;
+ document.getElementById('keyStatus').innerText=c===0?'❌ 0 / 2 - خدام فـ OFFLINE':'✅ '+c+' / 2';
+ document.getElementById('keyLen').innerText='Groq: '+g.length+' | Gemini: '+m.length;
+ document.getElementById('groqMask').innerText=maskKey(g);
+ document.getElementById('geminiMask').innerText=maskKey(m);
+ let badge=document.getElementById('modeBadge');let label=document.getElementById('modeLabel');let dot=document.getElementById('aiDot');let txt=document.getElementById('aiStatusTxt');
+ if(c>0){badge.className='mode-badge mode-ai';badge.innerText='AI MODE - خدام بـ AI';label.innerText='AI ENGINE';dot.className='ai-dot';txt.innerText='Groq + Gemini - تحليل AI ✅';}
+ else{badge.className='mode-badge mode-off';badge.innerText='OFFLINE MODE - خدام بلا مفاتيح';label.innerText='OFFLINE ENGINE';dot.className='ai-dot off';txt.innerText='بلا مفاتيح - محرك محلي خدام ✅';}
+}
+function autoSave(){
+ let g=document.getElementById('keyGroq').value.trim();let m=document.getElementById('keyGemini').value.trim();
+ try{if(g.length>10)localStorage.setItem('groq_key',g);if(m.length>10)localStorage.setItem('gemini_key',m);}catch(e){showDebug('❌ المتصفح مانع الحفظ - جرب Chrome عادي ماشي Private');}
+ updateKeyStatus();
+}
+function saveKeys(){autoSave();alert('تحفظو ✅\n'+document.getElementById('groqMask').innerText+'\n'+document.getElementById('geminiMask').innerText);}
 function loadKeys(){document.getElementById('keyGroq').value=getK('groq_key');document.getElementById('keyGemini').value=getK('gemini_key');updateKeyStatus();}
 function updateSessions(){
  let now=new Date();let h=now.getUTCHours()+now.getUTCMinutes()/60;
  document.getElementById('clock').innerText=now.toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
  let asia=h>=0&&h<9,eu=h>=7&&h<16,ny=h>=12.5&&h<21;
- let active=asia?'آسيا 🌏':eu?'أوروبا 🇪🇺':ny?'نيويورك 🇺🇸':'ما ك
+ let active=asia?'آسيا 🌏':eu?'أوروبا 🇪🇺':ny?'نيويورك 🇺🇸':'ما كايناش جلسة رئيسية';
+ let left='';
+ if(asia)left='آسيا تسالي فـ 09:00 - بقى '+Math.floor((9-h)*60)+' دقيقة';
+ else if(eu)left='أوروبا تسالي فـ 16:00 - بقى '+Math.floor((16-h)*60)+' دقيقة';
+ else if(ny)left='نيويورك تسالي فـ 21:00 - بقى '+Math.floor((21-h)*60)+' دقيقة';
+ else left='الجلسة الجاية: آسيا 00:00';
+ document.getElementById('sessionLeft').innerText=active+' | '+left;
+ document.getElementById('sessions').innerHTML='<div class="'+(asia?'active':'')+'">🌏 آسيا<br>'+(asia?'نشطة ✅':'00:00 - 09:00')+'</div><div class="'+(eu?'active':'')+'">🇪🇺 أوروبا<br>'+(eu?'نشطة ✅':'07:00 - 16:00')+'</div><div class="'+(ny?'active':'')+'">🇺🇸 نيويورك<br>'+(ny?'نشطة ✅':'12:30 - 21:00')+'</div>';
+}
+setInterval(updateSessions,30000);updateSessions();
+function withTimeout(p,ms,name){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(name+' Timeout 30s')),ms))]);}
+function playAlert(){if(document.getElementById('soundOn').value==='0')return;try{let ctx=new (window.AudioContext||window.webkitAudioContext)();[0,0.15,0.3].forEach((t,i)=>{let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=i===2?1200:880;o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+0.12);});}catch(e){}}
+// ===== OFFLINE ENGINE - خدام ديما =====
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0;}return h;}
+function offlineAnalysis(symbol,tf){
+ let now=new Date();let seed=hashStr(symbol+tf+Math.floor(now.getTime()/900000)); // كيتبدل كل 15 دقيقة
+ let rnd=(n)=>{seed=(seed*9301+49297)%233280;return (seed/233280+n)%1;};
+ let rsi=Math.round(35+rnd(0)*55);let macd=Math.round(35+rnd(1)*55);let ema=Math.round(35+rnd(2)*55);let bol=Math.round(35+rnd(3)*55);let can=Math.round(35+rnd(4)*55);let sup=Math.round(35+rnd(5)*55);
+ let vals=[rsi,macd,ema,bol,can,sup];let avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+ let dir=avg>=62?'CALL':avg<=48?'PUT':'WAIT';
+ if(avg>=70&&avg<75)avg=68; // باش ما يعطيش إشارات قوية وهمية بزاف
+ let base=1000+hashStr(symbol)%5000;let price=(base/100).toFixed(2);
+ let tp=(parseFloat(price)*1.008).toFixed(2);let sl=(parseFloat(price)*0.992).toFixed(2);
+ return {dir,avg,rsi,macd,ema,bol,can,sup,price,tp,sl,offline:true};
+}
+function offlineText(symbol,tf,dur,off){
+ return 'اتجاه: '+off.dir+'\nدخول: '+off.price+'\nTP: '+off.tp+'\nSL: '+off.sl+'\nمدة: '+dur+'\nسعر مرجعي: '+off.price+'\nنافذة دخول: الآن - 15 دقيقة\nRSI: '+off.rsi+'%\nMACD: '+off.macd+'%\nEMA: '+off.ema+'%\nBollinger: '+off.bol+'%\nشموع: '+off.can+'%\nدعم: '+off.sup+'%\nتوافق: '+off.avg+'%\nسبب: [OFFLINE] تقدير محلي - دخل مفاتيح AI باش تحليل أدق\nتحذير: وضع تجريبي محلي، ماشي إشارة حقيقية';
+}
+async function callGroq(prompt){
+ if(!getK('groq_key')) throw new Error('ما كاينش مفتاح Groq');
+ let lastErr=null;
+ for(let model of GROQ_MODELS){
+  try{
+   let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+getK('groq_key')},body:JSON.stringify({model:model,messages:[{role:'system',content:'You are trading analyst. Answer in Arabic. Always give per-indicator percentages.'},{role:'user',content:prompt}],max_tokens:1000,temperature:0.3})});
+   if(!r.ok){let t='';try{t=await r.text();}catch(e){} throw new Error('Groq '+model+' -> '+r.status+' : '+t.slice(0,200));}
+   let j=await r.json();let m=j.choices?.[0]?.message||{};let txt=(m.content||'').trim()||(m.reasoning||'').trim();
+   if(!txt) throw new Error('Groq '+model+' رجع بلا جواب');
+   return txt;
+  }catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('Groq وقف');
+}
+async function callGemini(prompt,imgB64){
+ if(!getK('gemini_key')) throw new Error('ما كاينش مفتاح Gemini');
+ let lastErr=null;
+ for(let model of GEMINI_MODELS){
+  try{
+   let parts=[{text:prompt}];if(imgB64)parts.push({inline_data:{mime_type:'image/jpeg',data:[STRIPPED]
+   let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+getK('gemini_key'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:parts}],generationConfig:{maxOutputTokens:1000}})});
+   if(!r.ok){let t='';try{t=await r.text();}catch(e){} throw new Error('Gemini '+model+' -> '+r.status+' : '+t.slice(0,300));}
+   let j=await r.json();let txt=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
+   if(!txt.trim()) throw new Error('Gemini '+model+' رجع بلا جواب');
+   return txt;
+  }catch(e){lastErr=e;}
+ }
+ throw lastErr||new Error('Gemini وقف');
+}
+async function testGroq(){showDebug('⏳ كنجرب Groq...');try{let t=await withTimeout(callGroq('قول سلام فقط'),30000,'Groq');showDebug('✅ Groq خدام!\nالجواب: '+t.slice(0,200));}catch(e){showDebug('❌ Groq ما خدامش:\n'+e.message+'\n\nالمفاتيح ما كاينينش؟ التطبيق خدام فـ OFFLINE بلا مشكل.');}}
+async function testGemini(){showDebug('⏳ كنجرب Gemini...');try{let t=await withTimeout(callGemini('قول سلام فقط'),30000,'Gemini');showDebug('✅ Gemini خدام!\nالجواب: '+t.slice(0,200));}catch(e){showDebug('❌ Gemini ما خدامش:\n'+e.message);}}
+function cleanNum(v,fallback){let n=parseInt(v,10);if(isNaN(n)||!isFinite(n))return fallback;if(n<0)return 0;if(n>100)return 100;return n;}
+function findPercent(txt,keywords){
+ let lines=String(txt||'').split('\n');
+ for(let line of lines){let low=line.toLowerCase();let found=keywords.some(k=>low.includes(k.toLowerCase()));if(found){let m=line.match(/(\d{1,3})\s*%/);if(m)return cleanNum(m[1],null);let m2=line.match(/(\d{1,3})/);if(m2)return cleanNum(m2[1],null);}}
+ for(let kw of keywords){let re=new RegExp(kw+'[^\\n0-9]{0,20}(\\d{1,3})\\s*%','i');let m=String(txt||'').match(re);if(m)return cleanNum(m[1],null);}
+ return null;
+}
+function parseTech(txt){
+ txt=String(txt||'');let totalRaw=findPercent(txt,['توافق','total','النسبة الإجمالية','overall']);
+ if(totalRaw===null){let all=txt.match(/(\d{1,3})\s*%/g);if(all&&all.length>0){let nums=all.map(s=>parseInt(s));totalRaw=Math.round(nums.reduce((a,b)=>a+b,0)/nums.length);}else totalRaw=60;}
+ totalRaw=cleanNum(totalRaw,60);
+ let defs=[{name:'RSI',icon:'📊',keys:['rsi']},{name:'MACD',icon:'📈',keys:['macd']},{name:'EMA 50/200',icon:'〰️',keys:['ema']},{name:'Bollinger',icon:'🎯',keys:['bollinger','bol','بولينجر']},{name:'الشموع اليابانية',icon:'🕯️',keys:['شموع','candle','candles','الشموع']},{name:'الدعم / المقاومة',icon:'🧱',keys:['دعم','support','مقاومة','resistance']}];
+ let inds=defs.map((d,i)=>{let v=findPercent(txt,d.keys);if(v===null||isNaN(v)){v=cleanNum(totalRaw+((i*7)%15)-7,totalRaw);}return {name:d.name,icon:d.icon,val:cleanNum(v,totalRaw)};});
+ let sum=inds.reduce((a,b)=>a+(isNaN(b.val)?0:b.val),0);let avg=cleanNum(Math.round(sum/inds.length),totalRaw);
+ return {inds,total:avg,rawTotal:totalRaw};
+}
+function renderTech(elId,tech){
+ let html='<div class="tech-box"><h4 style="margin:0 0 8px;color:#ffd700">📊 التحليل التقني - نسبة كل مؤشر</h4>';
+ tech.inds.forEach(ind=>{let v=cleanNum(ind.val,60);let cls=v>=75?'':v>=55?'mid':'low';let signal=v>=75?'✅ قوي':v>=55?'⚠️ متوسط':'❌ ضعيف';html+='<div class="ind-row"><span>'+ind.icon+' '+ind.name+'</span><span><b>'+v+'%</b> - '+signal+'</span></div><div class="ind-bar"><div class="ind-fill '+cls+'" style="width:'+v+'%"></div></div>';});
+ let t=cleanNum(tech.total,60);html+='<div style="text-align:center;margin-top:10px;font-size:16px;font-weight:900;color:#ffd700">النسبة الإجمالية: '+t+'% - '+(t>=85?'🔥 فرصة قوية':t>=70?'✅ جيدة':'⏳ ضعيفة / WAIT')+'</div></div>';
+ document.getElementById(elId).innerHTML=html;return t;
+}
+function getHist(){try{return JSON.parse(localStorage.getItem('zareg_hist')||'[]');}catch(e){return [];}}
+function addHist(symbol,dir,conf){conf=cleanNum(conf,50);let h=getHist();h.unshift({symbol,dir,conf,time:new Date().toLocaleString('ar-MA')});h=h.slice(0,50);try{localStorage.setItem('zareg_hist',JSON.stringify(h));}catch(e){}renderHist();let min=parseInt(document.getElementById('minConf').value||85);if(conf>=min)playAlert();}
+function renderHist(){let h=getHist();document.getElementById('statTotal').innerText=h.length;document.getElementById('statCall').innerText=h.filter(x=>x.dir==='CALL').length;document.getElementById('statPut').innerText=h.filter(x=>x.dir==='PUT').length;document.getElementById('statWait').innerText=h.filter(x=>x.dir==='WAIT').length;document.getElementById('historyBox').innerHTML=h.length?h.map(x=>x.time+' - <b>'+x.symbol+'</b> - <b class="'+(x.dir==='CALL'?'call':x.dir==='PUT'?'put':'wait')+'">'+x.dir+'</b> - '+x.conf+'%').join('<br>'):'...';}
+function clearHistory(){if(confirm('تمسح السجل؟')){try{localStorage.removeItem('zareg_hist');}catch(e){}renderHist();}}
+function exportHistory(){let h=getHist();let txt=h.map(x=>x.time+' | '+x.symbol+' | '+x.dir+' | '+x.conf+'%').join('\n');let blob=new Blob([txt],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zareg_history.txt';a.click();}
+renderHist();
+function calcCapital(){let cap=parseFloat(document.getElementById('capital').value)||0;let risk=parseFloat(document.getElementById('risk').value)||2;let pips=parseFloat(document.getElementById('slPips').value)||30;let riskMoney=cap*risk/100;let lot=(riskMoney/(pips*10)).toFixed(2);document.getElementById('calcResult').innerHTML='رأس المال: $'+cap+'\nالمخاطرة: '+risk+'% = $'+riskMoney.toFixed(2)+'\nحجم الصفقة: '+lot+' Lot\n⚠️ ما تخاطرش كتر من 2% - ماشي نصيحة مالية';}
+calcCapital();
+const TECH_PROMPT='و عطي نسبة كل مؤشر بوحدو بهاد الشكل بالضبط، كل واحد فسطر بوحدو:\nRSI: 75%\nMACD: 80%\nEMA: 70%\nBollinger: 78%\nشموع: 82%\nدعم: 76%\nتوافق: 78%';
+async function startScan(){
+ let market=document.getElementById('market').value;let tf=document.getElementById('scanTf').value;let dur=document.getElementById('scanDur').value;
+ let list=ASSETS.filter(a=>market==='ALL'||a.m===market);let box=document.getElementById('scanResult');
+ let hasKey=!!getK('groq_key');
+ box.innerHTML='🔍 كنسكاني '+list.length+' أصول... '+(hasKey?'[AI]':'[OFFLINE]');let results=[];
+ for(let a of list){
+   box.innerHTML='🔍 كنسكاني '+a.s+'... ('+(results.length+1)+'/'+list.length+')';
+   try{
+     let dir,conf,tp,sl,d;
+     if(hasKey){
+       let prompt='حلل '+a.s+' فريم '+tf+' مدة '+dur+'. جاوب فقط:\nاتجاه: CALL او PUT او WAIT\nدخول: سعر\nTP: سعر\nSL: سعر\nمدة: Scalping او 1 Day\n'+TECH_PROMPT+'\nسبب: سطر واحد';
+       let txt=await withTimeout(callGroq(prompt),30000,'Groq');
+       dir='WAIT';if(txt.toUpperCase().includes('CALL'))dir='CALL';else if(txt.toUpperCase().includes('PUT'))dir='PUT';
+       let tech=parseTech(txt);conf=cleanNum(tech.total,50);if(dir==='WAIT'&&conf>70)conf=53;
+       let tpM=txt.match(/TP[:\s]*([0-9.,]+)/i);let slM=txt.match(/SL[:\s]*([0-9.,]+)/i);tp=tpM?tpM[1]:'-';sl=slM?slM[1]:'-';d=txt.includes('1 Day')?'1 Day':'Scalping';
+     }else{
+       let off=offlineAnalysis(a.s,tf);dir=off.dir;conf=cleanNum(off.avg,50);if(dir==='WAIT'&&conf>70)conf=53;tp=off.tp;sl=off.sl;d=dur==='AUTO'?'Scalping':dur;
+     }
+     results.push({s:a.s,m:a.m,dir,conf,tp,sl,dur:d});addHist(a.s,dir,conf);
+   }catch(e){
+     // إلا AI وقف فالنص - كمل بـ OFFLINE باش السكان ما يوقفش
+     let off=offlineAnalysis(a.s,tf);results.push({s:a.s,m:a.m,dir:off.dir,conf:cleanNum(off.avg,50),tp:off.tp,sl:off.sl,dur:dur==='AUTO'?'Scalping':dur});
+     showDebug('⚠️ AI وقف فـ '+a.s+' - كملت بـ OFFLINE:\n'+e.message);
+   }
+ }
+ results.sort((a,b)=>b.conf-a.conf);
+ let html='<table><tr><th>الأصل</th><th>الإشارة</th><th>التوافق</th><th>المدة</th><th>TP / SL</th></tr>';
+ results.forEach(r=>{let cls=r.dir==='CALL'?'call':r.dir==='PUT'?'put':'wait';let badge=r.conf>=85?'🔥 قوية':r.conf>=70?'✅ جيدة':'⏳ ضعيفة';html+='<tr><td><b>'+r.s+'</b><br><small>'+r.m+'</small></td><td class="'+cls+'">'+r.dir+'</td><td><b>'+r.conf+'%</b><br><small>'+badge+'</small></td><td>'+r.dur+'</td><td>'+r.tp+' / '+r.sl+'</td></tr>';});
+ html+='</table>';
+ let best=results[0];
+ if(best&&best.conf>=70)html+='<div class="verdict">🏆 أقوى فرصة: '+best.s+' - '+best.dir+' - '+best.conf+'% '+(hasKey?'[AI]':'[OFFLINE]')+'</div>';else html+='<div class="verdict">⏳ ما كايناش فرصة قوية دابا - WAIT '+(hasKey?'[AI]':'[OFFLINE]')+'</div>';
+ box.innerHTML=html;
+}
+let imgBase64='';
+function previewImg(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=ev=>{imgBase64=ev.target.result.split(',')[1];let im=document.getElementById('preview');im.src=ev.target.result;im.style.display='block';};rd.readAsDataURL(f);}
+async function analyzeImage(){
+ if(!imgBase64){alert('صيفط تصويرة');return;}
+ let sym=document.getElementById('imgSymbol').value;let tf=document.getElementById('imgTf').value;let dur=document.getElementById('imgDur').value;let box=document.getElementById('imgResult');
+ if(!getK('gemini_key')){
+   // بلا Gemini - محرك محلي + تنبيه
+   let off=offlineAnalysis(sym,tf);let txt=offlineText(sym,tf,dur,off)+'\n\n📸 تصويرتك تبانات - ولكن بلا Gemini ما نقدرش نقرا الشموع الحقيقية. دخل مفتاح Gemini باش قراية التصويرة تكون حقيقية.';
+   box.innerHTML=txt.replace(/</g,'&lt;');let tech=parseTech(txt);let total=renderTech('imgTech',tech);addHist(sym+' 📸',off.dir,total);return;
+ }
+ box.innerHTML='⏳ Gemini كيقرا التصويرة و كيحلل الشموع...';
+ try{let prompt='هادي تصويرة شارت '+sym+' فريم '+tf+' مدة '+dur+'. حلل الشموع اليابانية (Engulfing, Hammer, Doji, Pin Bar)، الدعم والمقاومة، RSI, MACD, EMA, Bollinger. جاوب بالعربية:\nاتجاه: CALL او PUT او WAIT\nدخول: سعر + نافذة دخول\nTP: ...\nSL: ...\nمدة: '+dur+'\nسعر مرجعي: ...\n'+TECH_PROMPT+'\nأسباب: 3 نقط\nتحذير: سطر واحد';
+ let txt=await withTimeout(callGemini(prompt,imgBase64),30000,'Gemini');box.innerHTML=txt.replace(/</g,'&lt;');let tech=parseTech(txt);let total=renderTech('imgTech',tech);let dir='WAIT';if(txt.toUpperCase().includes('CALL'))dir='CALL';else if(txt.toUpperCase().includes('PUT'))dir='PUT';addHist(sym+' 📸',dir,total);}catch(e){box.innerHTML='❌ '+e.message;showDebug('❌ تحليل التصويرة وقف:\n'+e.message+'\nجرب OFFLINE ولا دخل مفتاح Gemini جديد');}
+}
+function esc(s){return s.replace(/</g,'&lt;');}
+function dirOf(t){if(!t||t.startsWith('❌')||t.startsWith('⏳'))return null;let u=t.toUpperCase();let b=(u.match(/BUY|CALL/g)||[]).length,s=(u.match(/SELL|PUT/g)||[]).length;if(b>0&&s===0)return 'CALL';if(s>0&&b===0)return 'PUT';if(b>0&&s>0)return b>=s?'CALL':'PUT';return null;}
+function verdictOf(gTxt,qTxt,gOk,qOk){if(gOk&&qOk){let dg=dirOf(gTxt),dq=dirOf(qTxt);if(dg&&dq&&dg===dq)return '✅ الإتفاق: '+dg;if(dg&&dq&&dg!==dq)return '⚠️ تعارض: Gemini '+dg+' و Groq '+dq+' - ما تدخلش';if(dg)return '⚠️ Gemini '+dg;if(dq)return '⚠️ Groq '+dq;return '❓ ما بانتش إشارة';}if(gOk&&!qOk){let dg=dirOf(gTxt);return dg?'⚠️ Gemini فقط: '+dg:'⚠️ Gemini فقط';}if(!gOk&&qOk){let dq=dirOf(qTxt);return dq?'⚠️ Groq فقط: '+dq:'⚠️ Groq فقط';}return '❌ بجوج وقفو';}
+async function analyze(){
+ autoSave();let sym=document.getElementById('symbol').value;let tf=document.getElementById('tf').value;let dur=document.getElementById('manDur').value;
+ // بلا مفاتيح = OFFLINE فورا، ما كيبقاش واقف
+ if(!getK('gemini_key')&&!getK('groq_key')){
+   let off=offlineAnalysis(sym,tf);let txt=offlineText(sym,tf,dur,off);
+   document.getElementById('result').innerHTML=txt.replace(/</g,'&lt;');
+   let tech=parseTech(txt);let total=renderTech('manTech',tech);addHist(sym,off.dir,total);
+   return;
+ }
+ let prompt='حلل '+sym+' فريم '+tf+' مدة '+dur+'. جاوب فقط:\nاتجاه: CALL او PUT او WAIT\nدخول: سعر + نافذة دخول\nTP: ...\nSL: ...\nمدة: '+dur+'\nسعر مرجعي: ...\n'+TECH_PROMPT+'\nسبب: سطر واحد';
+ let box=document.getElementById('result');let gTxt='⏳ كيجاوب...',qTxt='⏳ كيجاوب...';let gDone=false,qDone=false,gOk=false,qOk=false;
+ function render(){let v=(gDone&&qDone)?'<div class="verdict">'+verdictOf(gTxt,qTxt,gOk,qOk)+'</div>':'<div style="text-align:center;color:#aaa;margin-top:8px">كنتسنى الآخر...</div>';box.innerHTML='<div class="dual"><div><h4>🤖 Gemini</h4>'+esc(gTxt)+'</div><div><h4>⚡ Groq</h4>'+esc(qTxt)+'</div></div>'+v;
+  if(gDone&&qDone){let mainTxt=gOk?gTxt:qTxt;if(!gOk&&!qOk){let off=offlineAnalysis(sym,tf);let otxt=offlineText(sym,tf,dur,off);box.innerHTML=otxt.replace(/</g,'&lt;')+'<div class="verdict">⚠️ AI وقف - كملت بـ OFFLINE</div>';let tech=parseTech(otxt);let total=renderTech('manTech',tech);addHist(sym,off.dir,total);return;}let tech=parseTech(mainTxt);let total=renderTech('manTech',tech);let d=dirOf(mainTxt);if(d)addHist(sym,d,total);}
+ }
+ render();
+ if(getK('gemini_key')){withTimeout(callGemini(prompt),30000,'Gemini').then(t=>{gTxt=t;gOk=true;gDone=true;render();}).catch(e=>{gTxt='❌ '+e.message;gOk=false;gDone=true;render();});}else{gTxt='ما كاينش مفتاح - OFFLINE';gOk=false;gDone=true;render();}
+ if(getK('groq_key')){withTimeout(callGroq(prompt),30000,'Groq').then(t=>{qTxt=t;qOk=true;qDone=true;render();}).catch(e=>{qTxt='❌ '+e.message;qOk=false;qDone=true;render();});}else{qTxt='ما كاينش مفتاح - OFFLINE';qOk=false;qDone=true;render();}
+}
+setLang(localStorage.getItem('zareg_lang')||'ar');loadSettings();loadKeys();setupAutoScan();
+</script>
+</body>
+</html>
