@@ -3,13 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAREG V9 - APP</title>
-<link rel="manifest" href="data:application/json,{%22name%22:%22ZAREG%22,%22short_name%22:%22ZAREG%22,%22display%22:%22standalone%22}">
+<title>ZAREG AI - SMART TRADING BOT</title>
+<link rel="manifest" href="data:application/json,[STRIPPED]
 <meta name="theme-color" content="#0a0f1e">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#fff;font-family:system-ui;padding:12px}
+*{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#fff;font-family:system-ui;padding:12px;padding-bottom:40px}
+.logo-box{text-align:center;padding:14px 0 6px}
+.logo{width:72px;height:72px;margin:0 auto;background:linear-gradient(135deg,#ffd700,#ff9800);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#0a0f1e;box-shadow:0 0 25px rgba(255,215,0,.5)}
+.logo-sub{font-size:11px;letter-spacing:3px;color:#4fc3f7;margin-top:6px}
+h1{text-align:center;color:#ffd700;margin:4px 0 2px;font-size:24px}
+.tagline{text-align:center;color:#aaa;font-size:12px;margin-bottom:12px}
 .card{background:#111a33;border:1px solid #2a3a6a;border-radius:14px;padding:14px;margin-bottom:12px}
-h1{text-align:center;color:#ffd700;margin:6px 0;font-size:22px}
 h3{margin:0 0 10px;color:#4fc3f7}
 label{font-size:13px;color:#aaa;display:block;margin:8px 0 4px}
 input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #2a3a6a;background:#0a0f1e;color:#fff;font-size:15px}
@@ -37,111 +41,83 @@ th{color:#4fc3f7}
 .topbar select{width:auto;flex:1}
 .ai-dot{width:12px;height:12px;border-radius:50%;background:#00e676;display:inline-block;box-shadow:0 0 10px #00e676}
 .ai-dot.off{background:#ff5252;box-shadow:0 0 10px #ff5252}
-.langbtn{padding:8px;font-size:13px}
+.ai-bar{background:#111a33;border:1px solid #2a3a6a;border-radius:14px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+.ai-bar b{font-size:15px}
+.footer{text-align:center;font-size:11px;color:#777;line-height:1.6;margin-top:16px}
+.disclaimer{background:#2a1500;border:1px solid #ff9800;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;color:#ffcc80;margin-bottom:12px}
 </style>
 </head>
 <body>
 <div class="topbar">
 <select id="langSel" onchange="setLang(this.value)"><option value="ar">🇲🇦 العربية</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option></select>
-<button class="btn-gold langbtn" onclick="installApp()" style="flex:1">📱 <span data-i="install">تثبيت التطبيق</span></button>
+<button class="btn-gold" onclick="installApp()" style="flex:1">📱 <span data-i="install">تثبيت التطبيق</span></button>
 </div>
 
-<h1>👑 ZAREG V9</h1>
-<p style="text-align:center;font-size:13px;color:#aaa"><span class="ai-dot" id="aiDot"></span> <span data-i="aiStatus">حالة AI</span>: <span id="aiStatusTxt">...</span></p>
+<div class="logo-box"><div class="logo">Z📈</div><div class="logo-sub">AI SMART TRADING BOT</div></div>
+<h1>ZAREG AI</h1>
+<p class="tagline" data-i="tagline">منصة تحليل وسكانر تداول متعددة الأسواق بالذكاء الاصطناعي</p>
 
-<div class="card">
-<h3>🕐 <span data-i="sessions">جلسات السوق</span> - <span id="clock"></span></h3>
-<div class="session" id="sessions"></div>
-</div>
+<div class="ai-bar"><div><span class="ai-dot" id="aiDot"></span> <b>AI ENGINE</b><br><small id="aiStatusTxt" style="color:#aaa">...</small></div><div style="text-align:left"><b id="clock" style="color:#ffd700;font-size:18px">--:--</b><br><small style="color:#aaa">GMT+0</small></div></div>
 
-<div class="card">
-<h3>🔑 API Keys</h3>
-<label>Groq API Key</label>
-<input type="text" id="keyGroq" placeholder="gsk_..." autocomplete="off" oninput="autoSave()">
-<label>Gemini API Key</label>
-<input type="text" id="keyGemini" placeholder="AIza..." autocomplete="off" oninput="autoSave()">
+<div class="card"><h3>🕐 <span data-i="sessions">جلسات السوق</span></h3><div class="session" id="sessions"></div></div>
+
+<div class="card"><h3>🔑 API Keys</h3>
+<label>Groq API Key</label><input type="text" id="keyGroq" placeholder="gsk_..." autocomplete="off" oninput="autoSave()">
+<label>Gemini API Key</label><input type="text" id="keyGemini" placeholder="AIza..." autocomplete="off" oninput="autoSave()">
 <p>Status: <span id="keyStatus">- / 2</span></p>
-<button class="btn-gold" onclick="saveKeys()">💾 <span data-i="save">حفظ</span></button>
-</div>
+<button class="btn-gold" onclick="saveKeys()">💾 <span data-i="save">حفظ</span></button></div>
 
-<div class="card">
-<h3>⚙️ <span data-i="settings">إعدادات</span></h3>
-<label><span data-i="sound">صوت التنبيه</span></label>
-<select id="soundOn" onchange="saveSettings()"><option value="1" data-i="on">شغال ✅</option><option value="0" data-i="off">طافي 🔇</option></select>
-<label><span data-i="minConf">الحد الأدنى للتنبيه %</span></label>
-<select id="minConf" onchange="saveSettings()"><option>70</option><option selected>85</option><option>90</option></select>
-<label><span data-i="autoScan">سكان تلقائي كل</span></label>
-<select id="autoScanMin" onchange="saveSettings()"><option value="0" data-i="manualOnly">يدوي فقط</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">60 دقيقة</option></select>
-</div>
+<div class="card"><h3>⚙️ <span data-i="settings">إعدادات</span></h3>
+<label><span data-i="sound">صوت التنبيه</span></label><select id="soundOn" onchange="saveSettings()"><option value="1" data-i="on">شغال ✅</option><option value="0" data-i="off">طافي 🔇</option></select>
+<label><span data-i="minConf">الحد الأدنى للتنبيه %</span></label><select id="minConf" onchange="saveSettings()"><option>70</option><option selected>85</option><option>90</option></select>
+<label><span data-i="autoScan">سكان تلقائي كل</span></label><select id="autoScanMin" onchange="saveSettings()"><option value="0" data-i="manualOnly">يدوي فقط</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">60 دقيقة</option></select></div>
 
-<div class="card">
-<h3>🔍 AUTO SCANNER</h3>
-<label data-i="market">السوق</label>
-<select id="market"><option value="ALL" data-i="all">كل الأسواق</option><option value="FOREX">Forex فقط</option><option value="CRYPTO">Crypto فقط</option><option value="GOLD">Gold فقط</option><option value="INDICES">Indices فقط</option></select>
-<label data-i="timeframe">الفريم</label>
-<select id="scanTf"><option>M5</option><option selected>M15</option><option>H1</option></select>
+<div class="card"><h3>🔍 AUTO SCANNER</h3>
+<label data-i="market">السوق</label><select id="market"><option value="ALL" data-i="all">كل الأسواق</option><option value="FOREX">Forex فقط</option><option value="CRYPTO">Crypto فقط</option><option value="GOLD">Gold فقط</option><option value="INDICES">Indices فقط</option></select>
+<label data-i="timeframe">الفريم</label><select id="scanTf"><option>M5</option><option selected>M15</option><option>H1</option></select>
 <button class="btn-purple" onclick="startScan()">🔍 <span data-i="startScan">بدا السكان</span></button>
-<div class="box" id="scanResult">...</div>
-</div>
+<div class="box" id="scanResult">...</div></div>
 
-<div class="card">
-<h3>📸 <span data-i="imgAnalysis">تحليل Screenshot</span></h3>
-<label data-i="asset">الأصل</label>
-<input id="imgSymbol" value="EUR/USD" autocomplete="off">
-<label data-i="timeframe">الفريم</label>
-<select id="imgTf"><option>M5</option><option selected>M15</option><option>H1</option><option>H4</option></select>
-<label data-i="upload">صيفط تصويرة الشارت</label>
-<input type="file" id="chartImg" accept="image/*" onchange="previewImg(event)">
+<div class="card"><h3>📸 <span data-i="imgAnalysis">تحليل Screenshot</span></h3>
+<label data-i="asset">الأصل</label><input id="imgSymbol" value="EUR/USD" autocomplete="off">
+<label data-i="timeframe">الفريم</label><select id="imgTf"><option>M5</option><option selected>M15</option><option>H1</option><option>H4</option></select>
+<label data-i="upload">صيفط تصويرة الشارت</label><input type="file" id="chartImg" accept="image/*" onchange="previewImg(event)">
 <img id="preview">
 <button class="btn-green" onclick="analyzeImage()">📸 <span data-i="analyzeImg">حلل التصويرة</span></button>
-<div class="box" id="imgResult">...</div>
-</div>
+<div class="box" id="imgResult">...</div></div>
 
-<div class="card">
-<h3>📊 <span data-i="manual">تحليل يدوي</span></h3>
-<label data-i="asset">الأصل</label>
-<input id="symbol" value="EUR/USD" autocomplete="off">
-<label data-i="timeframe">الفريم</label>
-<select id="tf"><option>M5</option><option selected>M15</option><option>H1</option><option>H4</option></select>
+<div class="card"><h3>📊 <span data-i="manual">تحليل يدوي</span></h3>
+<label data-i="asset">الأصل</label><input id="symbol" value="EUR/USD" autocomplete="off">
+<label data-i="timeframe">الفريم</label><select id="tf"><option>M5</option><option selected>M15</option><option>H1</option><option>H4</option></select>
 <button class="btn-green" onclick="analyze()">🚀 <span data-i="analyze">حلل - سريع</span></button>
-<div class="box" id="result">...</div>
-</div>
+<div class="box" id="result">...</div></div>
 
-<div class="card">
-<h3>💰 <span data-i="capital">إدارة رأس المال</span></h3>
-<label data-i="capitalLabel">رأس المال ($)</label>
-<input type="number" id="capital" value="100" oninput="calcCapital()">
-<label data-i="risk">نسبة المخاطرة %</label>
-<select id="risk" onchange="calcCapital()"><option>1</option><option selected>2</option><option>3</option><option>5</option></select>
-<label data-i="slPips">المسافة للـ SL بالنقط</label>
-<input type="number" id="slPips" value="30" oninput="calcCapital()">
-<div class="box" id="calcResult"></div>
-</div>
+<div class="card"><h3>💰 <span data-i="capital">إدارة رأس المال</span></h3>
+<label data-i="capitalLabel">رأس المال ($)</label><input type="number" id="capital" value="100" oninput="calcCapital()">
+<label data-i="risk">نسبة المخاطرة %</label><select id="risk" onchange="calcCapital()"><option>1</option><option selected>2</option><option>3</option><option>5</option></select>
+<label data-i="slPips">المسافة للـ SL بالنقط</label><input type="number" id="slPips" value="30" oninput="calcCapital()">
+<div class="box" id="calcResult"></div></div>
 
-<div class="card">
-<h3>📜 <span data-i="history">سجل الإشارات</span></h3>
+<div class="card"><h3>📜 <span data-i="history">سجل الإشارات</span></h3>
 <div class="stat"><div><b id="statTotal">0</b><span data-i="signals">إشارة</span></div><div><b id="statCall">0</b>CALL</div><div><b id="statPut">0</b>PUT</div><div><b id="statWait">0</b>WAIT</div></div>
 <div class="box" id="historyBox">...</div>
-<div class="row"><button class="btn-blue" onclick="exportHistory()">📤 Export</button><button class="btn-orange" onclick="clearHistory()">🗑️ <span data-i="clear">مسح</span></button></div>
-</div>
+<div class="row"><button class="btn-blue" onclick="exportHistory()">📤 Export</button><button class="btn-orange" onclick="clearHistory()">🗑️ <span data-i="clear">مسح</span></button></div></div>
+
+<div class="disclaimer">⚠️ <b>تنبيه مهم:</b> هاد التطبيق كيعطي تحليلات بالذكاء الاصطناعي فقط، ماشي نصيحة مالية. ما كينفذش صفقات حقيقية و ما مربوطش بأي حساب تداول. التداول فيه مخاطرة - خسر غير اللي تقدر تخسرو. جرب ديما فـ Demo قبل الحقيقي.</div>
+<div class="footer">ZAREG AI v10.0 - SMART TRADING BOT<br>© 2027 ZAREG AI - جميع الحقوق محفوظة<br>Made with 👑 in Morocco</div>
 
 <script>
 const I18N={
-ar:{install:'تثبيت التطبيق',aiStatus:'حالة AI',sessions:'جلسات السوق',save:'حفظ',settings:'إعدادات',sound:'صوت التنبيه',on:'شغال ✅',off:'طافي 🔇',minConf:'الحد الأدنى للتنبيه %',autoScan:'سكان تلقائي كل',manualOnly:'يدوي فقط',market:'السوق',all:'كل الأسواق',timeframe:'الفريم',startScan:'بدا السكان',imgAnalysis:'تحليل Screenshot',asset:'الأصل',upload:'صيفط تصويرة الشارت',analyzeImg:'حلل التصويرة',manual:'تحليل يدوي',analyze:'حلل - سريع',capital:'إدارة رأس المال',capitalLabel:'رأس المال ($)',risk:'نسبة المخاطرة %',slPips:'المسافة للـ SL بالنقط',history:'سجل الإشارات',signals:'إشارة',clear:'مسح'},
-en:{install:'Install App',aiStatus:'AI Status',sessions:'Market Sessions',save:'Save',settings:'Settings',sound:'Alert Sound',on:'ON ✅',off:'OFF 🔇',minConf:'Min Alert %',autoScan:'Auto Scan Every',manualOnly:'Manual Only',market:'Market',all:'All Markets',timeframe:'Timeframe',startScan:'Start Scan',imgAnalysis:'Screenshot Analysis',asset:'Asset',upload:'Upload Chart Image',analyzeImg:'Analyze Image',manual:'Manual Analysis',analyze:'Analyze - Fast',capital:'Capital Management',capitalLabel:'Capital ($)',risk:'Risk %',slPips:'SL Distance in Pips',history:'Signals History',signals:'Signals',clear:'Clear'},
-fr:{install:'Installer App',aiStatus:'Statut IA',sessions:'Sessions Marché',save:'Enregistrer',settings:'Paramètres',sound:'Son Alerte',on:'Activé ✅',off:'Désactivé 🔇',minConf:'Alerte Min %',autoScan:'Scan Auto Chaque',manualOnly:'Manuel Seulement',market:'Marché',all:'Tous Marchés',timeframe:'Timeframe',startScan:'Lancer Scan',imgAnalysis:'Analyse Screenshot',asset:'Actif',upload:'Uploader Image Graphique',analyzeImg:'Analyser Image',manual:'Analyse Manuelle',analyze:'Analyser - Rapide',capital:'Gestion Capital',capitalLabel:'Capital ($)',risk:'Risque %',slPips:'Distance SL en Pips',history:'Historique Signaux',signals:'Signaux',clear:'Effacer'}
+ar:{install:'تثبيت التطبيق',tagline:'منصة تحليل وسكانر تداول متعددة الأسواق بالذكاء الاصطناعي',sessions:'جلسات السوق',save:'حفظ',settings:'إعدادات',sound:'صوت التنبيه',on:'شغال ✅',off:'طافي 🔇',minConf:'الحد الأدنى للتنبيه %',autoScan:'سكان تلقائي كل',manualOnly:'يدوي فقط',market:'السوق',all:'كل الأسواق',timeframe:'الفريم',startScan:'بدا السكان',imgAnalysis:'تحليل Screenshot',asset:'الأصل',upload:'صيفط تصويرة الشارت',analyzeImg:'حلل التصويرة',manual:'تحليل يدوي',analyze:'حلل - سريع',capital:'إدارة رأس المال',capitalLabel:'رأس المال ($)',risk:'نسبة المخاطرة %',slPips:'المسافة للـ SL بالنقط',history:'سجل الإشارات',signals:'إشارة',clear:'مسح'},
+en:{install:'Install App',tagline:'Multi-Market AI Trading Analysis & Scanner Platform',sessions:'Market Sessions',save:'Save',settings:'Settings',sound:'Alert Sound',on:'ON ✅',off:'OFF 🔇',minConf:'Min Alert %',autoScan:'Auto Scan Every',manualOnly:'Manual Only',market:'Market',all:'All Markets',timeframe:'Timeframe',startScan:'Start Scan',imgAnalysis:'Screenshot Analysis',asset:'Asset',upload:'Upload Chart Image',analyzeImg:'Analyze Image',manual:'Manual Analysis',analyze:'Analyze - Fast',capital:'Capital Management',capitalLabel:'Capital ($)',risk:'Risk %',slPips:'SL Distance in Pips',history:'Signals History',signals:'Signals',clear:'Clear'},
+fr:{install:'Installer App',tagline:'Plateforme Analyse & Scanner Trading Multi-Marchés par IA',sessions:'Sessions Marché',save:'Enregistrer',settings:'Paramètres',sound:'Son Alerte',on:'Activé ✅',off:'Désactivé 🔇',minConf:'Alerte Min %',autoScan:'Scan Auto Chaque',manualOnly:'Manuel Seulement',market:'Marché',all:'Tous Marchés',timeframe:'Timeframe',startScan:'Lancer Scan',imgAnalysis:'Analyse Screenshot',asset:'Actif',upload:'Uploader Image Graphique',analyzeImg:'Analyser Image',manual:'Analyse Manuelle',analyze:'Analyser - Rapide',capital:'Gestion Capital',capitalLabel:'Capital ($)',risk:'Risque %',slPips:'Distance SL en Pips',history:'Historique Signaux',signals:'Signaux',clear:'Effacer'}
 };
 function setLang(l){localStorage.setItem('zareg_lang',l);document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('langSel').value=l;document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(I18N[l]&&I18N[l][k])el.innerText=I18N[l][k];});}
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
-function installApp(){
- if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted')alert('✅ تثبت! غادي تلقاه فالشاشة الرئيسية');deferredPrompt=null;});}
- else{alert('📱 باش تثبتو من Huawei:\n\n1. ورك ⋮ فـ Chrome\n2. ورك "Add to Home screen" / "إضافة للشاشة الرئيسية"\n3. ورك "Add" / "إضافة"\n\nغادي يولي عندك أيقونة ZAREG فالتلفون بحال APK!');}
-}
+let deferredPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted')alert('✅ تثبت!');deferredPrompt=null;});}else{alert('📱 باش تثبتو من 【entity-Huawei¦canonical_name=Huawei】:\n1. ورك ⋮ فـ Chrome\n2. Add to Home screen\n3. Add');}}
 function saveSettings(){localStorage.setItem('zareg_sound',document.getElementById('soundOn').value);localStorage.setItem('zareg_minconf',document.getElementById('minConf').value);localStorage.setItem('zareg_autoscan',document.getElementById('autoScanMin').value);setupAutoScan();}
 function loadSettings(){let s=localStorage.getItem('zareg_sound');if(s!==null)document.getElementById('soundOn').value=s;let m=localStorage.getItem('zareg_minconf');if(m)document.getElementById('minConf').value=m;let a=localStorage.getItem('zareg_autoscan');if(a!==null)document.getElementById('autoScanMin').value=a;}
-let autoTimer=null;
-function setupAutoScan(){if(autoTimer)clearInterval(autoTimer);let mins=parseInt(document.getElementById('autoScanMin').value);if(mins>0){autoTimer=setInterval(()=>{if(getK('groq_key'))startScan();},mins*60000);}}
+let autoTimer=null;function setupAutoScan(){if(autoTimer)clearInterval(autoTimer);let mins=parseInt(document.getElementById('autoScanMin').value);if(mins>0){autoTimer=setInterval(()=>{if(getK('groq_key'))startScan();},mins*60000);}}
 const GEMINI_MODEL='gemini-3.8-flash';const GROQ_MODEL='openai/gpt-oss-20b';
 const ASSETS=[{s:'EUR/USD',m:'FOREX'},{s:'GBP/USD',m:'FOREX'},{s:'USD/JPY',m:'FOREX'},{s:'BTC/USDT',m:'CRYPTO'},{s:'ETH/USDT',m:'CRYPTO'},{s:'XAU/USD',m:'GOLD'},{s:'NASDAQ',m:'INDICES'},{s:'US30',m:'INDICES'}];
 function getK(n){return (localStorage.getItem(n)||'').trim();}
