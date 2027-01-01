@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAREG V5.5 - DUAL AI</title>
+<title>ZAREG V5.7 - FAST DUAL AI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#fff;font-family:system-ui;padding:12px}
 .card{background:#111a33;border:1px solid #2a3a6a;border-radius:14px;padding:14px;margin-bottom:12px}
@@ -16,7 +16,7 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:900;font-
 #keyStatus{font-weight:900;color:#ffd700}
 #result{white-space:pre-wrap;background:#0a0f1e;border-radius:10px;padding:12px;min-height:120px;line-height:1.7;font-size:14px}
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dual>div{background:#0a0f1e;border:1px solid #2a3a6a;border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.7;font-size:13px;min-height:150px}
+.dual>div{background:#0a0f1e;border:1px solid #2a3a6a;border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.7;font-size:13px;min-height:120px}
 .dual h4{margin:0 0 8px}
 @media(max-width:600px){.dual{grid-template-columns:1fr}}
 .row{display:flex;gap:8px}.row button{flex:1}
@@ -24,7 +24,7 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:900;font-
 </style>
 </head>
 <body>
-<h1>👑 ZAREG V5.5 - DUAL AI</h1>
+<h1>👑 ZAREG V5.7 - FAST</h1>
 
 <div class="card">
 <h3>🔑 مفاتيح API</h3>
@@ -41,12 +41,12 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:900;font-
 </div>
 
 <div class="card">
-<h3>📊 تحليل مزدوج</h3>
+<h3>📊 تحليل سريع</h3>
 <label>العملة / الزوج</label>
 <input id="symbol" value="EUR/USD">
 <label>الفريم</label>
 <select id="tf"><option>M5</option><option selected>M15</option><option>H1</option><option>H4</option></select>
-<button class="btn-green" onclick="analyze()">🚀 حلل بـ Gemini + Groq بزوج</button>
+<button class="btn-green" onclick="analyze()">🚀 حلل - سريع</button>
 <div id="result">النتيجة غادي تبان هنا...</div>
 </div>
 
@@ -72,6 +72,9 @@ function loadKeys(){
   document.getElementById('keyGemini').value=getK('gemini_key');
   updateKeyStatus();
 }
+function withTimeout(p,ms,name){
+  return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(name+' تعطل - Timeout')),ms))]);
+}
 async function testKey(which){
   let key='',url='',opt={};
   if(which==='groq'){
@@ -94,11 +97,54 @@ async function testKey(which){
   }catch(e){alert('❌ خطأ شبكة: '+e.message);}
 }
 async function callGemini(prompt){
-  let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent?key='+getK('gemini_key'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent?key='+getK('gemini_key'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:400,temperature:0.2}})});
   if(!r.ok) throw new Error('Gemini '+r.status);
   let j=await r.json();
   let txt=j.candidates?.[0]?.content?.parts?.[0]?.text;
   if(!txt) throw new Error('Gemini بلا جواب');
   return txt;
 }
-async function callGro
+async function callGroq(prompt){
+  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+getK('groq_key')},body:JSON.stringify({model:GROQ_MODEL,messages:[{role:'user',content:prompt}],max_tokens:400,temperature:0.2})});
+  if(!r.ok) throw new Error('Groq '+r.status);
+  let j=await r.json();
+  let txt=j.choices?.[0]?.message?.content;
+  if(!txt) throw new Error('Groq بلا جواب');
+  return txt;
+}
+function esc(s){return s.replace(/</g,'&lt;');}
+function verdictOf(a,b){
+  let buyA=(a.toUpperCase().match(/BUY/g)||[]).length;
+  let sellA=(a.toUpperCase().match(/SELL/g)||[]).length;
+  let buyB=(b.toUpperCase().match(/BUY/g)||[]).length;
+  let sellB=(b.toUpperCase().match(/SELL/g)||[]).length;
+  let buy=buyA+buyB, sell=sellA+sellB;
+  if(buy>0 && sell===0) return '✅ الإتفاق: BUY - بزوج متافقين';
+  if(sell>0 && buy===0) return '✅ الإتفاق: SELL - بزوج متافقين';
+  if(buy>0 && sell>0) return '⚠️ تعارض: واحد قال BUY و الآخر SELL - ما تدخلش';
+  return '❓ ما بانتش إشارة واضحة';
+}
+async function analyze(){
+  let sym=document.getElementById('symbol').value;
+  let tf=document.getElementById('tf').value;
+  let prompt='حلل '+sym+' فريم '+tf+'. جاوب فقط بهاد الشكل:\nاتجاه: BUY او SELL\nدخول: ...\nTP: ...\nSL: ...\nنسبة: ...%\nسبب: سطر واحد';
+  if(!getK('gemini_key') && !getK('groq_key')){alert('دخل مفتاح عاد حلل');return;}
+  let box=document.getElementById('result');
+  let gTxt='⏳ كيجاوب...', qTxt='⏳ كيجاوب...';
+  let gDone=false, qDone=false;
+  function render(){
+    let v=(gDone&&qDone)?'<div class="verdict">'+verdictOf(gTxt,qTxt)+'</div>':'<div style="text-align:center;color:#aaa;margin-top:8px">كنتسنى الآخر...</div>';
+    box.innerHTML='<div class="dual"><div><h4>🤖 Gemini</h4>'+esc(gTxt)+'</div><div><h4>⚡ Groq</h4>'+esc(qTxt)+'</div></div>'+v;
+  }
+  render();
+  if(getK('gemini_key')){
+    withTimeout(callGemini(prompt),15000,'Gemini').then(t=>{gTxt=t;gDone=true;render();}).catch(e=>{gTxt='❌ '+e.message;gDone=true;render();});
+  } else {gTxt='ما كاينش مفتاح';gDone=true;render();}
+  if(getK('groq_key')){
+    withTimeout(callGroq(prompt),15000,'Groq').then(t=>{qTxt=t;qDone=true;render();}).catch(e=>{qTxt='❌ '+e.message;qDone=true;render();});
+  } else {qTxt='ما كاينش مفتاح';qDone=true;render();}
+}
+loadKeys();
+</script>
+</body>
+</html>
