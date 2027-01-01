@@ -27,6 +27,8 @@ input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px soli
 <div style="margin-top:8px"><b>2. Gemini 🔵</b><input id="keyGemini" type="password" placeholder="AIza..." oninput="autoSave()"></div>
 <div style="margin-top:8px"><b>3. DeepSeek 🩵</b><input id="keyDeep" type="password" placeholder="sk-..." oninput="autoSave()"></div>
 <button onclick="saveKeys()" style="background:#00e676;color:#000">💾 حفظ</button>
+ <button onclick="testGemini()" style="background:#4285f4;color:#fff">🔵 TEST GEMINI - شنو الخطأ؟</button>
+<div id="geminiTest" class="small" style="background:#0f1326;padding:8px;border-radius:8px;margin-top:6px"></div>
 <div id="keyStatus" class="small" style="color:#00e676;font-weight:700">Status: -</div><div id="saveMsg" class="small"></div>
 </div>
 <div class="card"><h2>🕐 جلسات - المغرب</h2><div id="sessions"></div><div id="activeSession" style="text-align:center;font-weight:800"></div></div>
@@ -50,6 +52,18 @@ input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px soli
 let ASSETS=[{name:"EUR/USD",market:"Forex"},{name:"GBP/USD",market:"Forex"},{name:"USD/JPY",market:"Forex"},{name:"BTC/USDT",market:"Crypto"},{name:"ETH/USDT",market:"Crypto"},{name:"SOL/USDT",market:"Crypto"},{name:"XAU/USD - GOLD",market:"Gold"},{name:"NASDAQ",market:"Indices"},{name:"US30",market:"Indices"},{name:"AAPL",market:"Stocks"},{name:"TSLA",market:"Stocks"}];
 function setLang(l){document.querySelectorAll('.lang button').forEach(b=>b.classList.remove('active'));document.getElementById('l_'+l).classList.add('active');document.documentElement.dir=l=='ar'?'rtl':'ltr';}
 function getK(id){try{return localStorage.getItem(id)||''}catch(e){return ''}}
+ async function testGemini(){
+ document.getElementById('geminiTest').innerText='⏳ كنجرب Gemini...';
+ let k=getK('gemini_key');
+ if(!k){document.getElementById('geminiTest').innerText='❌ ما كاينش مفتاح Gemini محفوظ - عاود لصقو';return;}
+ document.getElementById('geminiTest').innerText='Key كيبدا بـ: '+k.substring(0,6)+'... الطول: '+k.length;
+ try{
+  let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Hi'}]}]})});
+  let d=await r.json();
+  if(d.error){document.getElementById('geminiTest').innerText='❌ Gemini Error: '+d.error.status+' - '+d.error.message;return;}
+  document.getElementById('geminiTest').innerText='✅ Gemini خدام! الجواب: '+d.candidates[0].content.parts[0].text.substring(0,100);
+ }catch(e){document.getElementById('geminiTest').innerText='❌ Network Error: '+e.message;}
+ }
 function autoSave(){try{let g=document.getElementById('keyGroq').value.trim();let gm=document.getElementById('keyGemini').value.trim();let d=document.getElementById('keyDeep').value.trim();if(g)localStorage.setItem('groq_key',g);if(gm)localStorage.setItem('gemini_key',gm);if(d)localStorage.setItem('deep_key',d);updateKeyStatus();document.getElementById('saveMsg').innerText='✅ تحفظ أوتوماتيك...';}catch(e){document.getElementById('saveMsg').innerText='❌ جرب Chrome';}}
 function saveKeys(){autoSave();alert('تم ✅ - '+document.getElementById('keyStatus').innerText);}
 function updateKeyStatus(){let s=[];if(getK('groq_key'))s.push('Groq ✅');if(getK('gemini_key'))s.push('Gemini ✅');if(getK('deep_key'))s.push('DeepSeek ✅');document.getElementById('keyStatus').innerText='Status: '+(s.length?s.join(' | '):'-');} updateKeyStatus();
