@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAREG V5.8 - FAST DUAL AI</title>
+<title>ZAREG V5.9 - FIXED</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#fff;font-family:system-ui;padding:12px}
 .card{background:#111a33;border:1px solid #2a3a6a;border-radius:14px;padding:14px;margin-bottom:12px}
@@ -24,7 +24,7 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:900;font-
 </style>
 </head>
 <body>
-<h1>👑 ZAREG V5.8 - FAST</h1>
+<h1>👑 ZAREG V5.9 - FIXED</h1>
 
 <div class="card">
 <h3>🔑 مفاتيح API</h3>
@@ -80,12 +80,12 @@ async function testKey(which){
   if(which==='groq'){
     key=getK('groq_key');
     url='https://api.groq.com/openai/v1/chat/completions';
-    opt={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:GROQ_MODEL,messages:[{role:'user',content:'Hi'}],max_tokens:5})};
+    opt={method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:GROQ_MODEL,messages:[{role:'user',content:'Say Hi'}],max_tokens:20})};
   }
   if(which==='gemini'){
     key=getK('gemini_key');
     url='https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent?key='+key;
-    opt={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Hi'}]}]})};
+    opt={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Say Hi'}]}]})};
   }
   if(!key){alert('دخل المفتاح ديال '+which+' عاد TEST');return;}
   document.getElementById('result').innerText='كنجرب '+which+'...';
@@ -97,19 +97,20 @@ async function testKey(which){
   }catch(e){alert('❌ خطأ شبكة: '+e.message);}
 }
 async function callGemini(prompt){
-  let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent?key='+getK('gemini_key'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:400,temperature:0.2}})});
+  let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent?key='+getK('gemini_key'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:800}})});
   if(!r.ok) throw new Error('Gemini '+r.status);
   let j=await r.json();
-  let txt=j.candidates?.[0]?.content?.parts?.[0]?.text;
-  if(!txt) throw new Error('Gemini بلا جواب');
+  let txt=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';
+  if(!txt.trim()) throw new Error('Gemini بلا جواب - '+JSON.stringify(j).slice(0,200));
   return txt;
 }
 async function callGroq(prompt){
-  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+getK('groq_key')},body:JSON.stringify({model:GROQ_MODEL,messages:[{role:'user',content:prompt}],max_tokens:400,temperature:0.2})});
+  let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+getK('groq_key')},body:JSON.stringify({model:GROQ_MODEL,messages:[{role:'system',content:'You are a trading analyst. Answer in Arabic, short.'},{role:'user',content:prompt}],max_tokens:800,temperature:0.3})});
   if(!r.ok) throw new Error('Groq '+r.status);
   let j=await r.json();
-  let txt=j.choices?.[0]?.message?.content;
-  if(!txt) throw new Error('Groq بلا جواب');
+  let m=j.choices?.[0]?.message||{};
+  let txt=(m.content||'').trim() || (m.reasoning||'').trim() || (j.choices?.[0]?.text||'').trim();
+  if(!txt) throw new Error('Groq بلا جواب - '+JSON.stringify(j).slice(0,300));
   return txt;
 }
 function esc(s){return s.replace(/</g,'&lt;');}
@@ -137,14 +138,14 @@ function verdictOf(gTxt,qTxt,gOk,qOk){
   }
   if(!gOk && qOk){
     let dq=dirOf(qTxt);
-    return dq ? '⚠️ Groq فقط خدام: '+dq+' - Gemini وقف (503)' : '⚠️ Groq فقط خدام - بلا إشارة واضحة';
+    return dq ? '⚠️ Groq فقط خدام: '+dq+' - Gemini وقف' : '⚠️ Groq فقط خدام - بلا إشارة واضحة';
   }
   return '❌ بجوج وقفو - عاود حاول';
 }
 async function analyze(){
   let sym=document.getElementById('symbol').value;
   let tf=document.getElementById('tf').value;
-  let prompt='حلل '+sym+' فريم '+tf+'. جاوب فقط بهاد الشكل:\nاتجاه: BUY او SELL\nدخول: ...\nTP: ...\nSL: ...\nنسبة: ...%\nسبب: سطر واحد';
+  let prompt='حلل '+sym+' فريم '+tf+'. جاوب فقط:\nاتجاه: BUY او SELL\nدخول: ...\nTP: ...\nSL: ...\nنسبة: ...%\nسبب: سطر واحد';
   if(!getK('gemini_key') && !getK('groq_key')){alert('دخل مفتاح عاد حلل');return;}
   let box=document.getElementById('result');
   let gTxt='⏳ كيجاوب...', qTxt='⏳ كيجاوب...';
@@ -155,13 +156,4 @@ async function analyze(){
   }
   render();
   if(getK('gemini_key')){
-    withTimeout(callGemini(prompt),15000,'Gemini').then(t=>{gTxt=t;gOk=true;gDone=true;render();}).catch(e=>{gTxt='❌ '+e.message;gOk=false;gDone=true;render();});
-  } else {gTxt='ما كاينش مفتاح';gOk=false;gDone=true;render();}
-  if(getK('groq_key')){
-    withTimeout(callGroq(prompt),15000,'Groq').then(t=>{qTxt=t;qOk=true;qDone=true;render();}).catch(e=>{qTxt='❌ '+e.message;qOk=false;qDone=true;render();});
-  } else {qTxt='ما كاينش مفتاح';qOk=false;qDone=true;render();}
-}
-loadKeys();
-</script>
-</body>
-</html>
+    withTimeout(callGemini(prompt),30000,'Gemini').then(t=>{gTxt=t;gOk=true;g
