@@ -4,48 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZAREG - SMART TRADING BOT</title>
-<meta name="theme-color" content="#0a0f1e">
+<meta name="theme-color" content="#1a1200">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a0f1e;color:#fff;font-family:system-ui;padding:12px;padding-bottom:40px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#b45309 0%,#d97706 18%,#a16207 38%,#8a8a00 62%,#b8a800 82%,#7a6a00 100%);background-attachment:fixed;color:#fff;font-family:system-ui;padding:12px;padding-bottom:40px;min-height:100vh}
 .logo-box{text-align:center;padding:14px 0 2px}
-.logo-img{width:190px;height:190px;border-radius:50%;object-fit:cover;box-shadow:0 0 35px rgba(255,215,0,.7);border:3px solid #ffd700;display:block;margin:0 auto}
-.logo-fallback{width:190px;height:190px;margin:0 auto;background:radial-gradient(circle at 30% 30%,#ffe97a,#ffd700 45%,#b8860b);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:90px;box-shadow:0 0 35px rgba(255,215,0,.7);border:3px solid #ffd700}
-h1{text-align:center;margin:8px 0 2px;font-size:42px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff8c5 0%,#ffe97a 20%,#ffd700 40%,#ffaa00 55%,#fff59d 70%,#b8860b 85%,#ffd700 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 8px rgba(255,215,0,.6))}
-.tagline{text-align:center;color:#aaa;font-size:12px;margin-bottom:12px}
-.card{background:#111a33;border:1px solid #2a3a6a;border-radius:14px;padding:14px;margin-bottom:12px}
-h3{margin:0 0 10px;color:#4fc3f7}
-label{font-size:13px;color:#aaa;display:block;margin:8px 0 4px}
-input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #2a3a6a;background:#0a0f1e;color:#fff;font-size:15px}
-button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px}
-.btn-gold{background:#ffd700;color:#000}.btn-blue{background:#2196f3;color:#fff}.btn-green{background:#00c853;color:#fff}.btn-purple{background:#9c27b0;color:#fff}.btn-orange{background:#ff9800;color:#000}
+.logo-img{width:190px;height:190px;border-radius:50%;object-fit:cover;box-shadow:0 0 35px rgba(255,215,0,.9),0 0 60px rgba(255,170,0,.5);border:3px solid #ffd700;display:block;margin:0 auto}
+.logo-fallback{width:190px;height:190px;margin:0 auto;background:radial-gradient(circle at 30% 30%,#ffe97a,#ffd700 45%,#b8860b);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:90px;box-shadow:0 0 35px rgba(255,215,0,.9);border:3px solid #ffd700}
+h1{text-align:center;margin:8px 0 2px;font-size:42px;font-weight:900;letter-spacing:4px;background:linear-gradient(180deg,#fff8c5 0%,#ffe97a 20%,#ffd700 40%,#ffaa00 55%,#fff59d 70%,#b8860b 85%,#ffd700 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.tagline{text-align:center;color:#fff;font-size:12px;margin-bottom:12px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.card{background:rgba(10,8,0,.92);border:1px solid rgba(255,215,0,.55);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 0 18px rgba(255,215,0,.18),0 4px 20px rgba(0,0,0,.5)}
+h3{margin:0 0 10px;color:#ffd700}
+label{font-size:13px;color:#ffdf80;display:block;margin:8px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #6b5900;background:#0a0800;color:#fff;font-size:15px}
+button{width:100%;padding:12px;border:0;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;margin-top:8px;transition:.2s}
+button:active{transform:scale(.97)}
+.btn-gold{background:#ffd700;color:#000;box-shadow:0 0 18px #ffd700,0 0 32px rgba(255,215,0,.6)}
+.btn-blue{background:#00e5ff;color:#000;box-shadow:0 0 18px #00e5ff,0 0 32px rgba(0,229,255,.6)}
+.btn-green{background:#00ff88;color:#000;box-shadow:0 0 18px #00ff88,0 0 32px rgba(0,255,136,.6)}
+.btn-purple{background:#ff00e5;color:#fff;box-shadow:0 0 18px #ff00e5,0 0 32px rgba(255,0,229,.6)}
+.btn-orange{background:#ff9100;color:#000;box-shadow:0 0 18px #ff9100,0 0 32px rgba(255,145,0,.6)}
 #keyStatus{font-weight:900;color:#ffd700}
-.box{white-space:pre-wrap;background:#0a0f1e;border-radius:10px;padding:12px;min-height:80px;line-height:1.7;font-size:14px}
+.box{white-space:pre-wrap;background:#0a0800;border:1px solid #3a3000;border-radius:10px;padding:12px;min-height:80px;line-height:1.7;font-size:14px}
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.dual>div{background:#0a0f1e;border:1px solid #2a3a6a;border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.7;font-size:13px;min-height:120px}
+.dual>div{background:#0a0800;border:1px solid #3a3000;border-radius:10px;padding:12px;white-space:pre-wrap;line-height:1.7;font-size:13px;min-height:120px}
 @media(max-width:600px){.dual{grid-template-columns:1fr}}
 .row{display:flex;gap:8px}.row button{flex:1}
-.verdict{background:#ffd700;color:#000;border-radius:10px;padding:12px;font-weight:900;text-align:center;margin-top:10px;font-size:16px}
+.verdict{background:#ffd700;color:#000;border-radius:10px;padding:12px;font-weight:900;text-align:center;margin-top:10px;font-size:16px;box-shadow:0 0 20px #ffd700}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:8px;border-bottom:1px solid #2a3a6a;text-align:center}
-th{color:#4fc3f7}
-.call{color:#00e676;font-weight:900}.put{color:#ff5252;font-weight:900}.wait{color:#ffca28;font-weight:900}
+th,td{padding:8px;border-bottom:1px solid #3a3000;text-align:center}
+th{color:#ffd700}
+.call{color:#00ff88;font-weight:900;text-shadow:0 0 8px #00ff88}.put{color:#ff3b30;font-weight:900;text-shadow:0 0 8px #ff3b30}.wait{color:#ffca28;font-weight:900}
 .session{display:flex;gap:8px;text-align:center}
-.session div{flex:1;background:#0a0f1e;border:1px solid #2a3a6a;border-radius:10px;padding:8px;font-size:12px}
-.session .active{background:#00c853;color:#fff;border-color:#00c853;font-weight:900}
+.session div{flex:1;background:#0a0800;border:1px solid #3a3000;border-radius:10px;padding:8px;font-size:12px}
+.session .active{background:#00ff88;color:#000;border-color:#00ff88;font-weight:900;box-shadow:0 0 15px #00ff88}
 #preview{max-width:100%;border-radius:10px;margin-top:8px;display:none}
-.stat{display:flex;gap:8px;text-align:center}.stat div{flex:1;background:#0a0f1e;border:1px solid #2a3a6a;border-radius:10px;padding:10px}
+.stat{display:flex;gap:8px;text-align:center}.stat div{flex:1;background:#0a0800;border:1px solid #3a3000;border-radius:10px;padding:10px}
 .stat b{font-size:20px;display:block;color:#ffd700}
-.topbar{display:flex;gap:8px;align-items:center}.topbar select{width:auto;flex:1}
-.ai-dot{width:12px;height:12px;border-radius:50%;background:#00e676;display:inline-block;box-shadow:0 0 10px #00e676}
-.ai-dot.off{background:#ff5252;box-shadow:0 0 10px #ff5252}
-.ai-bar{background:#111a33;border:1px solid #2a3a6a;border-radius:14px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:10px;justify-content:space-between}
-.footer{text-align:center;font-size:11px;color:#777;line-height:1.6;margin-top:16px}
-.disclaimer{background:#2a1500;border:1px solid #ff9800;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;color:#ffcc80;margin-bottom:12px}
-.ind-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1a2547;font-size:13px}
-.ind-bar{height:8px;background:#1a2547;border-radius:10px;overflow:hidden;margin-top:4px}
-.ind-fill{height:100%;background:linear-gradient(90deg,#00c853,#ffd700);border-radius:10px}
-.ind-fill.low{background:#ff5252}.ind-fill.mid{background:#ff9800}
-.tech-box{background:#0a0f1e;border:1px solid #2a3a6a;border-radius:10px;padding:12px;margin-top:10px}
+.topbar{display:flex;gap:8px;align-items:center}.topbar select{width:auto;flex:1;background:#0a0800}
+.ai-dot{width:12px;height:12px;border-radius:50%;background:#00ff88;display:inline-block;box-shadow:0 0 12px #00ff88}
+.ai-dot.off{background:#ff3b30;box-shadow:0 0 12px #ff3b30}
+.ai-bar{background:rgba(10,8,0,.92);border:1px solid rgba(255,215,0,.55);border-radius:16px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:10px;justify-content:space-between;box-shadow:0 0 18px rgba(255,215,0,.18)}
+.footer{text-align:center;font-size:11px;color:#fff;line-height:1.6;margin-top:16px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.disclaimer{background:rgba(0,0,0,.75);border:1px solid #ff9100;border-radius:10px;padding:10px;font-size:12px;line-height:1.6;color:#ffcc80;margin-bottom:12px}
+.ind-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #3a3000;font-size:13px}
+.ind-bar{height:8px;background:#2a2200;border-radius:10px;overflow:hidden;margin-top:4px}
+.ind-fill{height:100%;background:linear-gradient(90deg,#00ff88,#ffd700);border-radius:10px;box-shadow:0 0 8px #ffd700}
+.ind-fill.low{background:#ff3b30;box-shadow:0 0 8px #ff3b30}.ind-fill.mid{background:#ff9100;box-shadow:0 0 8px #ff9100}
+.tech-box{background:#0a0800;border:1px solid #3a3000;border-radius:10px;padding:12px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -115,7 +120,7 @@ th{color:#4fc3f7}
 <div class="row"><button class="btn-blue" onclick="exportHistory()">📤 Export</button><button class="btn-orange" onclick="clearHistory()">🗑️ مسح</button></div></div>
 
 <div class="disclaimer">⚠️ <b>تنبيه:</b> تحليل بالذكاء الاصطناعي فقط، ماشي نصيحة مالية. ما كينفذش صفقات حقيقية و ما مربوطش بأي حساب تداول (【entity-Binance¦canonical_name=Binance】 / 【entity-IQ Option¦canonical_name=IQ Option】). التداول فيه مخاطرة - جرب فـ Demo قبل الحقيقي.</div>
-<div class="footer">ZAREG 🐂 v13.0 - SMART TRADING BOT<br>© 2027 ZAREG - جميع الحقوق محفوظة<br>Made with 👑 in Morocco</div>
+<div class="footer">ZAREG 🐂 v14.0 - NEON EDITION<br>© 2027 ZAREG - جميع الحقوق محفوظة<br>Made with 👑 in Morocco</div>
 
 <script>
 const I18N={
@@ -182,56 +187,4 @@ function renderTech(elId,tech){
  return tech.total;
 }
 function getHist(){try{return JSON.parse(localStorage.getItem('zareg_hist')||'[]');}catch(e){return [];}}
-function addHist(symbol,dir,conf){let h=getHist();h.unshift({symbol,dir,conf,time:new Date().toLocaleString('ar-MA')});h=h.slice(0,50);localStorage.setItem('zareg_hist',JSON.stringify(h));renderHist();let min=parseInt(document.getElementById('minConf').value||85);if(conf>=min)playAlert();}
-function renderHist(){let h=getHist();document.getElementById('statTotal').innerText=h.length;document.getElementById('statCall').innerText=h.filter(x=>x.dir==='CALL').length;document.getElementById('statPut').innerText=h.filter(x=>x.dir==='PUT').length;document.getElementById('statWait').innerText=h.filter(x=>x.dir==='WAIT').length;document.getElementById('historyBox').innerHTML=h.length?h.map(x=>x.time+' - <b>'+x.symbol+'</b> - <b class="'+(x.dir==='CALL'?'call':x.dir==='PUT'?'put':'wait')+'">'+x.dir+'</b> - '+x.conf+'%').join('<br>'):'...';}
-function clearHistory(){if(confirm('تمسح السجل؟')){localStorage.removeItem('zareg_hist');renderHist();}}
-function exportHistory(){let h=getHist();let txt=h.map(x=>x.time+' | '+x.symbol+' | '+x.dir+' | '+x.conf+'%').join('\n');let blob=new Blob([txt],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zareg_history.txt';a.click();}
-renderHist();
-function calcCapital(){let cap=parseFloat(document.getElementById('capital').value)||0;let risk=parseFloat(document.getElementById('risk').value)||2;let pips=parseFloat(document.getElementById('slPips').value)||30;let riskMoney=cap*risk/100;let lot=(riskMoney/(pips*10)).toFixed(2);document.getElementById('calcResult').innerHTML='رأس المال: $'+cap+'\nالمخاطرة: '+risk+'% = $'+riskMoney.toFixed(2)+'\nحجم الصفقة: '+lot+' Lot\n⚠️ ما تخاطرش كتر من 2% - ماشي نصيحة مالية';}
-calcCapital();
-const TECH_PROMPT='و عطي نسبة كل مؤشر بوحدو بهاد الشكل بالضبط:\nRSI: ...%\nMACD: ...%\nEMA: ...%\nBollinger: ...%\nشموع: ...%\nدعم: ...%\nتوافق: ...%';
-async function startScan(){
- if(!getK('groq_key')){alert('دخل مفتاح Groq');return;}
- let market=document.getElementById('market').value;let tf=document.getElementById('scanTf').value;let dur=document.getElementById('scanDur').value;
- let list=ASSETS.filter(a=>market==='ALL'||a.m===market);let box=document.getElementById('scanResult');
- box.innerHTML='🔍 كنسكاني '+list.length+' أصول...';let results=[];
- for(let a of list){
-   box.innerHTML='🔍 كنسكاني '+a.s+'... ('+(results.length+1)+'/'+list.length+')';
-   try{let prompt='حلل '+a.s+' فريم '+tf+' مدة '+dur+'. جاوب فقط:\nاتجاه: CALL او PUT او WAIT\nدخول: سعر\nTP: سعر\nSL: سعر\nمدة: Scalping او 1 Day\n'+TECH_PROMPT+'\nسبب: سطر واحد';let txt=await withTimeout(callGroq(prompt),30000,'Groq');let dir='WAIT';if(txt.toUpperCase().includes('CALL'))dir='CALL';else if(txt.toUpperCase().includes('PUT'))dir='PUT';let tech=parseTech(txt);let conf=tech.total;if(dir==='WAIT'&&conf>70)conf=53;let tpM=txt.match(/TP[:\s]*([0-9.,]+)/i);let slM=txt.match(/SL[:\s]*([0-9.,]+)/i);let d=txt.includes('1 Day')?'1 Day':'Scalping';results.push({s:a.s,m:a.m,dir,conf,tp:tpM?tpM[1]:'-',sl:slM?slM[1]:'-',dur:d,txt});addHist(a.s,dir,conf);}catch(e){results.push({s:a.s,m:a.m,dir:'WAIT',conf:0,tp:'-',sl:'-',dur:'-',txt:'❌ '+e.message});}
- }
- results.sort((a,b)=>b.conf-a.conf);
- let html='<table><tr><th>الأصل</th><th>الإشارة</th><th>التوافق</th><th>المدة</th><th>TP / SL</th></tr>';
- results.forEach(r=>{let cls=r.dir==='CALL'?'call':r.dir==='PUT'?'put':'wait';let badge=r.conf>=85?'🔥 قوية':r.conf>=70?'✅ جيدة':'⏳ ضعيفة';html+='<tr><td><b>'+r.s+'</b><br><small>'+r.m+'</small></td><td class="'+cls+'">'+r.dir+'</td><td><b>'+r.conf+'%</b><br><small>'+badge+'</small></td><td>'+r.dur+'</td><td>'+r.tp+' / '+r.sl+'</td></tr>';});
- html+='</table>';
- let best=results[0];
- if(best&&best.conf>=70)html+='<div class="verdict">🏆 أقوى فرصة: '+best.s+' - '+best.dir+' - '+best.conf+'%</div>';else html+='<div class="verdict">⏳ ما كايناش فرصة قوية دابا - WAIT</div>';
- box.innerHTML=html;
-}
-let imgBase64='';
-function previewImg(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=ev=>{imgBase64=ev.target.result.split(',')[1];let im=document.getElementById('preview');im.src=ev.target.result;im.style.display='block';};rd.readAsDataURL(f);}
-async function analyzeImage(){
- if(!imgBase64){alert('صيفط تصويرة');return;}if(!getK('gemini_key')){alert('خاص Gemini');return;}
- let sym=document.getElementById('imgSymbol').value;let tf=document.getElementById('imgTf').value;let dur=document.getElementById('imgDur').value;let box=document.getElementById('imgResult');box.innerHTML='⏳ Gemini كيقرا التصويرة و كيحلل الشموع...';
- try{let prompt='هادي تصويرة شارت '+sym+' فريم '+tf+' مدة '+dur+'. حلل الشموع اليابانية (Engulfing, Hammer, Doji, Pin Bar)، الدعم والمقاومة، RSI, MACD, EMA, Bollinger. جاوب بالعربية:\nاتجاه: CALL او PUT او WAIT\nدخول: سعر + نافذة دخول\nTP: ...\nSL: ...\nمدة: '+dur+'\nسعر مرجعي: ...\n'+TECH_PROMPT+'\nأسباب: 3 نقط\nتحذير: سطر واحد';
- let r=await withTimeout(fetch('https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent?key='+getK('gemini_key'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:imgBase64}}]}],[STRIPPED]
- if(!r.ok) throw new Error('Gemini '+r.status);let j=await r.json();let txt=j.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'';if(!txt) throw new Error('بلا جواب');box.innerHTML=txt.replace(/</g,'&lt;');let tech=parseTech(txt);let total=renderTech('imgTech',tech);let dir='WAIT';if(txt.toUpperCase().includes('CALL'))dir='CALL';else if(txt.toUpperCase().includes('PUT'))dir='PUT';addHist(sym+' 📸',dir,total);}catch(e){box.innerHTML='❌ '+e.message;}
-}
-function esc(s){return s.replace(/</g,'&lt;');}
-function dirOf(t){if(!t||t.startsWith('❌')||t.startsWith('⏳'))return null;let u=t.toUpperCase();let b=(u.match(/BUY|CALL/g)||[]).length,s=(u.match(/SELL|PUT/g)||[]).length;if(b>0&&s===0)return 'CALL';if(s>0&&b===0)return 'PUT';if(b>0&&s>0)return b>=s?'CALL':'PUT';return null;}
-function verdictOf(gTxt,qTxt,gOk,qOk){if(gOk&&qOk){let dg=dirOf(gTxt),dq=dirOf(qTxt);if(dg&&dq&&dg===dq)return '✅ الإتفاق: '+dg;if(dg&&dq&&dg!==dq)return '⚠️ تعارض: Gemini '+dg+' و Groq '+dq+' - ما تدخلش';if(dg)return '⚠️ Gemini '+dg;if(dq)return '⚠️ Groq '+dq;return '❓ ما بانتش إشارة';}if(gOk&&!qOk){let dg=dirOf(gTxt);return dg?'⚠️ Gemini فقط: '+dg:'⚠️ Gemini فقط';}if(!gOk&&qOk){let dq=dirOf(qTxt);return dq?'⚠️ Groq فقط: '+dq:'⚠️ Groq فقط';}return '❌ بجوج وقفو';}
-async function analyze(){
- autoSave();let sym=document.getElementById('symbol').value;let tf=document.getElementById('tf').value;let dur=document.getElementById('manDur').value;
- let prompt='حلل '+sym+' فريم '+tf+' مدة '+dur+'. جاوب فقط:\nاتجاه: CALL او PUT او WAIT\nدخول: سعر + نافذة دخول\nTP: ...\nSL: ...\nمدة: '+dur+'\nسعر مرجعي: ...\n'+TECH_PROMPT+'\nسبب: سطر واحد';
- if(!getK('gemini_key')&&!getK('groq_key')){alert('دخل مفتاح');return;}
- let box=document.getElementById('result');let gTxt='⏳ كيجاوب...',qTxt='⏳ كيجاوب...';let gDone=false,qDone=false,gOk=false,qOk=false;
- function render(){let v=(gDone&&qDone)?'<div class="verdict">'+verdictOf(gTxt,qTxt,gOk,qOk)+'</div>':'<div style="text-align:center;color:#aaa;margin-top:8px">كنتسنى الآخر...</div>';box.innerHTML='<div class="dual"><div><h4>🤖 Gemini</h4>'+esc(gTxt)+'</div><div><h4>⚡ Groq</h4>'+esc(qTxt)+'</div></div>'+v;
-  if(gDone&&qDone){let mainTxt=gOk?gTxt:qTxt;let tech=parseTech(mainTxt);let total=renderTech('manTech',tech);let d=dirOf(mainTxt);if(d)addHist(sym,d,total);}
- }
- render();
- if(getK('gemini_key')){withTimeout(callGemini(prompt),30000,'Gemini').then(t=>{gTxt=t;gOk=true;gDone=true;render();}).catch(e=>{gTxt='❌ '+e.message;gOk=false;gDone=true;render();});}else{gTxt='ما كاينش مفتاح';gOk=false;gDone=true;render();}
- if(getK('groq_key')){withTimeout(callGroq(prompt),30000,'Groq').then(t=>{qTxt=t;qOk=true;qDone=true;render();}).catch(e=>{qTxt='❌ '+e.message;qOk=false;qDone=true;render();});}else{qTxt='ما كاينش مفتاح';qOk=false;qDone=true;render();}
-}
-setLang(localStorage.getItem('zareg_lang')||'ar');loadSettings();loadKeys();setupAutoScan();
-</script>
-</body>
-</html>
+function addHist(symbol,dir,
