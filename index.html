@@ -58,7 +58,7 @@ function getK(id){try{return localStorage.getItem(id)||''}catch(e){return ''}}
  if(!k){document.getElementById('geminiTest').innerText='❌ ما كاينش مفتاح Gemini محفوظ - عاود لصقو';return;}
  document.getElementById('geminiTest').innerText='Key كيبدا بـ: '+k.substring(0,6)+'... الطول: '+k.length;
  try{
-  let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Hi'}]}]})});
+let r=await fetch('https://.../models/gemini-3.5-flash-lite:generateContent...
   let d=await r.json();
   if(d.error){document.getElementById('geminiTest').innerText='❌ Gemini Error: '+d.error.status+' - '+d.error.message;return;}
   document.getElementById('geminiTest').innerText='✅ Gemini خدام! الجواب: '+d.candidates[0].content.parts[0].text.substring(0,100);
@@ -72,7 +72,7 @@ function buildPrompt(a,tf,m,mode,note){return `You are PRO trading AI. Analyze $
 function parseJSON(t){let m=t.match(/\{[\s\S]*\}/);return JSON.parse(m[0]);}
 async function callGroq(p){let k=getK('groq_key');if(!k)throw new Error('no groq');let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-20b',messages:[{role:'user',content:p}],temperature:0.2,max_tokens:700})});let d=await r.json();if(d.error)throw new Error('Groq: '+d.error.message);return parseJSON(d.choices[0].message.content);}
 // FIXED GEMINI - try 2 models
-async function callGemini(p){let k=getK('gemini_key');if(!k)throw new Error('no gemini');let models=['gemini-2.5-flash','gemini-1.5-flash','gemini-2.0-flash'];let lastErr='';for(let mdl of models){try{let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+mdl+':generateContent?key='+k,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:p}]}]})});let d=await r.json();if(d.error)throw new Error(d.error.message);return parseJSON(d.candidates[0].content.parts[0].text);}catch(e){lastErr=e.message;}}throw new Error('Gemini: '+lastErr);}
+let models=['gemini-3.5-flash-lite','gemini-3-flash','gemini-2.5-flash','gemini-1.5-flash']
 async function callDeep(p){let k=getK('deep_key');if(!k)throw new Error('no deep');let r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify({model:'deepseek-chat',messages:[{role:'user',content:p}],temperature:0.2,max_tokens:700})});let d=await r.json();if(d.error)throw new Error('DeepSeek: '+d.error.message);return parseJSON(d.choices[0].message.content);}
 function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
 async function askMultiAI(a,tf,m,mode,note){
