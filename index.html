@@ -1,14 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<title>ZAREG V41</title>
+<title>ZAREG V42</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#b45309;color:#fff;font-family:system-ui;padding:12px}
-h1{text-align:center;font-size:36px;color:#ffd700;margin:5px}
-.logo{width:170px;height:170px;margin:10px auto;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff7cc,#ffd700,#b45309);border:3px solid #ffd700;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 25px #ffd700}
-.logo b{color:#000;font-size:34px;line-height:1.1}
-.logo span{font-size:12px;letter-spacing:3px}
+h1{text-align:center;font-size:40px;color:#ffd700;margin:5px}
+.logo{display:block;margin:12px auto;width:170px;height:170px;border-radius:50%;object-fit:cover;border:3px solid #ffd700}
 .card{background:#0a0800;border:1px solid gold;border-radius:14px;padding:12px;margin:10px 0}
 button{width:100%;padding:14px;border-radius:11px;font-weight:900;margin-top:7px;background:#000;color:#ffd700;border:2px solid #ffd700;cursor:pointer}
 .btn-green{color:#00ff88;border-color:#00ff88}
@@ -24,13 +22,13 @@ input,select{width:100%;padding:10px;border-radius:9px;background:#000;color:#ff
 </style>
 </head>
 <body>
-<div class="logo"><div><b>ZAREG</b><br><span>GOLD TRADING</span></div></div>
-<h1>ZAREG V41</h1>
-<p style="text-align:center">Forex 14 زوج - Stocks 10 - Crypto 5 - تنبيه تلقائي</p>
+<img src="IMG-20261227-WA9013.jpg" class="logo" onerror="this.style.display='none'">
+<h1>ZAREG</h1>
+<p style="text-align:center">&nbsp;</p>
 <div class="card">
 <h3>واش JavaScript خدام؟</h3>
 <div class="box" id="jsBox">...</div>
-<button onclick="document.getElementById('jsBox').innerText='V41 وصلات - الوقت: '+new Date().toLocaleTimeString('ar-MA')">جرب JS</button>
+<button onclick="document.getElementById('jsBox').innerText='V42 وصلات - الوقت: '+new Date().toLocaleTimeString('ar-MA')">جرب JS</button>
 </div>
 <div class="card">
 <h3>تنبيه تلقائي - كل 1-5 دقايق</h3>
@@ -88,16 +86,16 @@ input,select{width:100%;padding:10px;border-radius:9px;background:#000;color:#ff
 <div class="box" id="ir">...</div>
 <div id="it"></div>
 </div>
-<div style="text-align:center;font-size:11px;margin:15px">ZAREG V41 - تحليل فقط، ماشي نصيحة مالية. جرب فـ Demo.</div>
+<div style="text-align:center;font-size:11px;margin:15px">ZAREG V42 - تحليل فقط، ماشي نصيحة مالية. جرب فـ Demo.</div>
 <script>
 window.onerror=function(m,s,l){var b=document.getElementById('jsBox');if(b)b.innerText='خطأ:\n'+m+'\nسطر: '+l;};
 var TH=75,audioCtx=null,audioUnlocked=false,autoTimer=null,autoCount=0,lastAutoKey='';
 var MT='ME'+'TA';
 var FOREX=['EUR/USD','GBP/USD','USD/JPY','USD/CHF','USD/CAD','AUD/USD','NZD/USD','EUR/GBP','EUR/JPY','GBP/JPY','AUD/JPY','EUR/AUD','GBP/AUD','EUR/CAD'];
-var STOCKS=['AAPL','TSLA','NVDA','【entity-MSFT¦canonical_name=MSFT】',MT,'【entity-AMZN¦canonical_name=AMZN】','GOOGL','【entity-NFLX¦canonical_name=NFLX】','【entity-AMD¦canonical_name=AMD】','【entity-INTC¦canonical_name=INTC】'];
+var STOCKS=['AAPL','TSLA','NVDA','【entity-MSFT¦canonical_name=MSFT】',MT,' 【entity-AMZN¦canonical_name=AMZN】','GOOGL',' 【entity-NFLX¦canonical_name=NFLX】',' 【entity-AMD¦canonical_name=AMD】',' 【entity-INTC¦canonical_name=INTC】'];
 var CRYPTO=['BTC/USDT','ETH/USDT','BNB/USDT','SOL/USDT','XRP/USDT'];
 var PRIORITY=FOREX.concat(STOCKS).concat(CRYPTO).concat(['XAU/USD','NASDAQ','S&P500','US30']);
-function logJS(){document.getElementById('jsBox').innerText='JavaScript خدام - V41 وصلات\nForex: '+FOREX.length+' زوج | Stocks: '+STOCKS.length+' | Crypto: '+CRYPTO.length+'\nالوقت: '+new Date().toLocaleTimeString('ar-MA');}
+function logJS(){document.getElementById('jsBox').innerText='JavaScript خدام - V42 وصلات\nForex: '+FOREX.length+' زوج | Stocks: '+STOCKS.length+' | Crypto: '+CRYPTO.length+'\nالوقت: '+new Date().toLocaleTimeString('ar-MA');}
 function unlockAudio(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC){document.getElementById('sndBox').innerText='المتصفح ما كيدعمش الصوت - جرب النطق';return}if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();audioUnlocked=true;document.getElementById('sndBox').innerText='الصوت تفعل - '+audioCtx.state;var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;o.type='sine';g.gain.value=0.3;o.start();setTimeout(function(){o.stop()},300);}catch(e){document.getElementById('sndBox').innerText='خطأ: '+e.message}}
 function beep3(){if(!audioUnlocked){unlockAudio();setTimeout(beep3,500);return}try{for(var i=0;i<3;i++){setTimeout(function(){try{var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;o.type='sine';g.gain.value=0.3;o.start();setTimeout(function(){o.stop()},300)}catch(e){}},i*450)}document.getElementById('sndBox').innerText='صيفطت 3 بيبات';try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}}catch(e){document.getElementById('sndBox').innerText='خطأ: '+e.message}}
 function vib(){try{if(navigator.vibrate){navigator.vibrate([300,100,300]);alert('الاهتزاز خدام!')}else alert('ما كيدعمش الاهتزاز')}catch(e){alert(e.message)}}
@@ -114,17 +112,4 @@ function fetchGold(){return fetchT('https://data-asg.goldprice.org/dbXRates/USD'
 function loadLive(){document.getElementById('liveBox').innerText='كنجيب...';document.getElementById('liveDbg').innerText='تشخيص: بديت...';var fxP=fetchForex().then(function(ok){if(ok)renderLive('[Forex 14 زوج]')});var chain=Promise.resolve();CRYPTO.forEach(function(s){var b=s.replace('/','');chain=chain.then(function(){return fetchT('https://data-api.binance.vision/api/v3/ticker/price?symbol='+b,6000).then(function(r){return r.json()}).then(function(j){LIVE[s]=parseFloat(j.price)}).catch(function(){})})});chain.then(function(){return fxP}).then(function(){document.getElementById('liveTag').innerText='LIVE '+new Date().toLocaleTimeString('ar-MA');renderLive('[Forex + Crypto]');fetchGold().then(function(g){if(g){LIVE['XAU/USD']=g;renderLive('[+ Gold]')}});STOCKS.concat(['NASDAQ','S&P500','US30']).forEach(function(s){fetchYahoo(s).then(function(p){if(p){LIVE[s]=p;renderLive('[كلشي]')}})});}).catch(function(e){document.getElementById('liveBox').innerText='خطأ: '+e.message});}
 function hs(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
 function off(sym,tf){var seed=hs(sym+tf+Math.floor(Date.now()/900000));function r(n){seed=(seed*9301+49297)%233280;return (seed/233280+n)%1}var a=[35+r(0)*55,35+r(1)*55,35+r(2)*55,35+r(3)*55,35+r(4)*55,35+r(5)*55].map(Math.round);var avg=Math.round(a.reduce(function(x,y){return x+y},0)/6);var dir=avg<TH?'WAIT':avg>=62?'CALL':'PUT';return {v:a,avg:avg,dir:dir,price:null}}
-function tech(el,o,dur){var n=['RSI','MACD','EMA','Bollinger','الشموع','الترند'];var h='<div class="card"><b>التحليل '+(o.price?'[LIVE]':'[OFFLINE]')+'</b>';if(o.price)h+='<div>السعر: <b>'+o.price.toFixed(4)+'</b></div>';o.v.forEach(function(v,i){h+='<div>'+n[i]+' - <b>'+v+'%</b></div><div class="bar"><div class="fill" style="width:'+v+'%"></div></div>'});h+='<b>النسبة: '+o.avg+'% - '+(o.dir==='WAIT'?'WAIT':'✅ '+o.dir)+'</b>';if(o.price&&o.dir!=='WAIT'){var st=o.price*0.002;var tp=o.dir==='CALL'?o.price+st*2:o.price-st*2;var sl=o.dir==='CALL'?o.price-st:o.price+st;h+='<div>TP: '+tp.toFixed(4)+' | SL: '+sl.toFixed(4)+' | دخول: '+o.price.toFixed(4)+'</div>'}h+='</div>';document.getElementById(el).innerHTML=h;}
-function analyze(sym,tf){var price=LIVE[sym];if(!price)return {o:off(sym,tf),mode:'OFFLINE'};var o=off(sym,tf);o.price=price;return {o:o,mode:'LIVE'};}
-function doScan(mk,tf,dur){var map={ALL:PRIORITY,FOREX:FOREX,STOCKS:STOCKS,CRYPTO:CRYPTO,GOLD:['XAU/USD'],INDICES:['NASDAQ','S&P500','US30']};var all=map[mk]||PRIORITY;var res=[];all.forEach(function(s){var r=analyze(s,tf);res.push({s:s,d:r.o.dir,c:r.o.avg,p:r.o.price,pi:PRIORITY.indexOf(s)})});res.sort(function(a,b){if(a.d!==b.d){if(a.d==='WAIT')return 1;if(b.d==='WAIT')return -1}if(b.c!==a.c)return b.c-a.c;return a.pi-b.pi});return res;}
-function man(){var s=document.getElementById('sy').value.toUpperCase().trim();var t=document.getElementById('tf').value;var d=document.getElementById('dur').value;var res=analyze(s,t);document.getElementById('rs').innerText='زوج: '+s+'\nمدة: '+d+'\nاتجاه: '+res.o.dir+'\nالسعر: '+(res.o.price?res.o.price.toFixed(4):'غير متوفر')+'\nتوافق: '+res.o.avg+'%\n['+res.mode+']';tech('mt',res.o,d);if(res.o.dir!=='WAIT')notifyStrong(s,res.o.dir,res.o.avg);}
-function scan(){var tf=document.getElementById('tf1').value;var d=document.getElementById('dur1').value;var mk=document.getElementById('mk').value;var res=doScan(mk,tf,d);var h='مدة: '+d+' | عتبة: '+TH+'%\n';res.forEach(function(x){h+=x.s+' - '+(x.p?x.p.toFixed(2):'--')+' - '+x.d+' - '+x.c+'%\n'});h+='\nأقوى فرصة: '+res[0].s+' '+res[0].d+' '+res[0].c+'%';document.getElementById('sr').innerText=h;if(res[0].d!=='WAIT')notifyStrong(res[0].s,res[0].d,res[0].c);}
-function startAuto(){if(autoTimer){alert('التنبيه التلقائي خدام أصلا');return}if(!audioUnlocked)unlockAudio();var mins=parseInt(document.getElementById('autoMin').value);var mk=document.getElementById('autoMk').value;autoCount=0;document.getElementById('autoBox').innerText='خدام - كل '+mins+' دقيقة - السوق: '+mk+'\nخلي الصفحة محلولة و الصوت طالع';autoTimer=setInterval(function(){autoCount++;var res=doScan(mk,'M15','15 دقيقة');var top=res[0];var txt='سكان تلقائي #'+autoCount+' - '+new Date().toLocaleTimeString('ar-MA')+'\nأقوى فرصة: '+top.s+' '+top.d+' '+top.c+'%'+(top.d==='WAIT'?' - تسنى':'');document.getElementById('autoBox').innerText='خدام - كل '+mins+' دقيقة - السوق: '+mk+'\n'+txt;document.getElementById('sr').innerText=txt+'\n\n'+res.map(function(x){return x.s+' - '+x.d+' - '+x.c+'%'}).join('\n');if(top.d!=='WAIT')notifyStrong(top.s,top.d,top.c);},mins*60000);setTimeout(function(){if(autoTimer){var res=doScan(mk,'M15','15 دقيقة');var top=res[0];document.getElementById('autoBox').innerText='خدام - سكان أولي:\n'+top.s+' '+top.d+' '+top.c+'%';if(top.d!=='WAIT')notifyStrong(top.s,top.d,top.c);}},2000);}
-function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;document.getElementById('autoBox').innerText='التنبيه التلقائي واقف';}else document.getElementById('autoBox').innerText='كان واقف أصلا';}
-var b64='';
-function pv(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){b64=ev.target.result.split(',')[1];var im=document.getElementById('pv');im.src=ev.target.result;im.style.display='block'};r.readAsDataURL(f)}
-function imgA(){if(!b64){alert('صيفط تصويرة أولا');return}var s=document.getElementById('sy2').value.toUpperCase().trim();var res=analyze(s,'M15');document.getElementById('ir').innerText='زوج: '+s+'\nاتجاه: '+res.o.dir+'\nتوافق: '+res.o.avg+'%\nتصويرتك تبانات\n['+res.mode+']';tech('it',res.o,'15 دقيقة');}
-logJS();sess();loadLive();setInterval(sess,30000);
-</script>
-</body>
-</html>
+function tech(el,o,dur){var n=['RSI','MACD','EMA','Bollinger','الشموع','الترند'];var h='<div class="card"><b>التحليل '+(o.price?'[LIVE]':'[OFFLINE]')+'</b>';if(o.price)h+='<div>السعر: <b>'+o.price.toFixed(4)+'</b></div>';o.v.forEach(function(v,i){h+='<div>'+n[i]+' - <b>'+v+'%</b></div><div class="bar"><div class="fill" style="width:'+v+'%"></div></div>'});h+='<b>النسبة: '+o.avg+'% - '+(o.dir==='WAIT'?'WAIT':'✅ '+o.dir)+'</b>';if(o
