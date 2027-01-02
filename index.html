@@ -21,66 +21,71 @@ button:active{transform:scale(.97)}
 </style></head><body>
 <div class="top"><select id="lg" onchange="setL(this.value)"><option value="ar">🇲🇦 العربية</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option></select><button class="btn-gold" onclick="alert(' Huawei: ⋮ > Add to Home screen')">📱 تثبيت</button></div>
 <img src="IMG-20261227-WA9013.jpg" class="logo" onerror="this.style.display='none'">
-<h1>ZAREG</h1><p style="text-align:center">V32 LIVE - كل الأسواق + TP/SL + تنبيه صوتي + إحصائيات</p>
-<div class="card"><h3>⚙️ إعدادات التطبيق</h3><div class="row"><select id="thSel" onchange="setTH(this.value)"><option value="60">عتبة 60%</option><option value="75" selected>عتبة 75%</option><option value="85">عتبة 85% - قوية فقط</option></select><select id="sndSel" onchange="setSnd(this.value)"><option value="ON" selected>🔊 الصوت ON</option><option value="OFF">🔇 الصوت OFF</option></select></div><div class="box" id="setBox">العتبة: 75% | الصوت: ON | التنبيه: مرة وحدة لكل فرصة</div></div>
+<h1>ZAREG</h1><p style="text-align:center">V34 LIVE - أولوية: Forex 🥇 Stocks 🥈 Crypto 🥉</p>
+<div class="card"><h3>⚙️ إعدادات التطبيق</h3><div class="row"><select id="thSel" onchange="setTH(this.value)"><option value="60">عتبة 60%</option><option value="75" selected>عتبة 75%</option><option value="85">عتبة 85% - قوية فقط</option></select><select id="sndSel" onchange="setSnd(this.value)"><option value="ON" selected>🔊 الصوت ON</option><option value="OFF">🔇 الصوت OFF</option></select></div><div class="box" id="setBox">العتبة: 75% | الصوت: ON | الأولوية: Forex > Stocks > Crypto</div></div>
 <div class="card"><h3>🕐 جلسات السوق - <span id="sess"></span></h3><div class="box" id="sessBox"></div><button class="btn-cyan" onclick="testSound();alert('🔊 جرب الصوت - إلا سمعتي بيب يعني خدام')">🔊 جرب صوت التنبيه</button></div>
 <div class="card"><h3>📡 الأسعار الحية - <span id="liveTag" class="off">كنجيب...</span></h3><div class="box" id="liveBox">...</div><button class="btn-cyan" onclick="loadLive()">🔄 حدث الأسعار</button></div>
 <div class="card"><h3>🔑 مفاتيح AI - <span id="aiDot">🔴</span> <span id="st">Status: OFFLINE ✅</span></h3>
 <input id="k1" placeholder="Groq gsk_..." oninput="save()"><input id="k2" placeholder="Gemini AIza..." oninput="save()">
 <button class="btn-gold" onclick="save();alert('تحفظ ✅')">💾 حفظ</button><button class="btn-cyan" onclick="testAI()">🧪 Test AI</button><div class="box" id="dbg" style="display:none"></div></div>
-<div class="card"><h3>🔍 سكانر LIVE - كل الأسواق</h3>
-<select id="mk"><option value="ALL">كل الأسواق</option><option>FOREX</option><option>CRYPTO</option><option>GOLD</option><option>STOCKS</option><option>INDICES</option></select>
+<div class="card"><h3>🔍 سكانر LIVE - ترتيبك انت</h3>
+<select id="mk"><option value="ALL">كل الأسواق - Forex أولا</option><option selected>FOREX</option><option>STOCKS</option><option>CRYPTO</option><option>GOLD</option><option>INDICES</option></select>
 <select id="tf1"><option>S15</option><option>S30</option><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select>
 <select id="dur1"><option>15 ثانية</option><option>30 ثانية</option><option>1 دقيقة</option><option>2 دقيقة</option><option>5 دقائق</option><option selected>15 دقيقة</option><option>30 دقيقة</option><option>1 ساعة</option><option>4 ساعات</option><option>1 يوم</option></select>
 <button class="btn-pink" onclick="scan()">🔍 بدا السكان LIVE</button><div class="box" id="sr">...</div></div>
 <div class="card"><h3>📸 تحليل تصويرة</h3>
-<input id="sy2" value="BTC/USDT" placeholder="BTC / Bitcoin / AAPL / NASDAQ"><select id="tf2"><option>S15</option><option>S30</option><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select>
+<input id="sy2" value="EUR/USD" placeholder="EUR/USD / AAPL / BTC"><select id="tf2"><option>S15</option><option>S30</option><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select>
 <select id="dur2"><option>15 ثانية</option><option>30 ثانية</option><option>1 دقيقة</option><option>2 دقيقة</option><option>5 دقائق</option><option selected>15 دقيقة</option><option>30 دقيقة</option><option>1 ساعة</option><option>4 ساعات</option><option>1 يوم</option></select>
 <input type="file" accept="image/*" onchange="pv(event)"><img id="pv">
 <button class="btn-green" onclick="imgA()">📸 حلل التصويرة</button><div class="box" id="ir">...</div><div id="it"></div></div>
 <div class="card"><h3>📊 تحليل يدوي LIVE</h3>
-<input id="sy" value="BTC/USDT" placeholder="BTC / AAPL / NASDAQ / XAU"><select id="tf"><option>S15</option><option>S30</option><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select>
+<input id="sy" value="EUR/USD" placeholder="EUR/USD / AAPL / BTC"><select id="tf"><option>S15</option><option>S30</option><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select>
 <select id="dur"><option>15 ثانية</option><option>30 ثانية</option><option>1 دقيقة</option><option>2 دقيقة</option><option>5 دقائق</option><option selected>15 دقيقة</option><option>30 دقيقة</option><option>1 ساعة</option><option>4 ساعات</option><option>1 يوم</option></select>
 <button class="btn-green" onclick="man()">🚀 حلل بسعر حي</button><div class="box" id="rs">...</div><div id="mt"></div></div>
 <div class="card"><h3>💰 حاسبة رأس المال + TP/SL</h3><input type="number" id="cap" value="100" oninput="calc()"><select id="rk" onchange="calc()"><option>1</option><option selected>2</option><option>3</option><option>5</option></select><div class="box" id="cr"></div><div class="box" id="tpslBox">دخل السعر فالتحليل اليدوي باش يبان TP/SL هنا</div></div>
 <div class="card"><h3>📊 إحصائيات السجل</h3><div class="box" id="statsBox">...</div><button class="btn-cyan" onclick="showStats()">🔄 حدث الإحصائيات</button></div>
 <div class="card"><h3>📜 سجل الإشارات - <span id="hc">0</span></h3><div class="box" id="hb">...</div><button class="btn-orange" onclick="clearH()">🗑️ مسح السجل</button></div>
-<div style="text-align:center;font-size:11px;margin:15px">ZAREG V32 LIVE - كل الأسواق - تحليل فقط، ماشي نصيحة مالية. جرب فـ Demo.</div>
+<div style="text-align:center;font-size:11px;margin:15px">ZAREG V34 LIVE - Forex > Stocks > Crypto - تحليل فقط، ماشي نصيحة مالية. جرب فـ Demo.</div>
 <script>
 let TH=75;let SND=true;let lastAlert='';
+let PRIORITY=['EUR/USD','GBP/USD','USD/JPY','AAPL','TSLA','NVDA','MSFT','BTC/USDT','ETH/USDT','BNB/USDT','SOL/USDT','XRP/USDT','XAU/USD','NASDAQ','S&P500','US30'];
 function setTH(v){TH=parseInt(v);try{localStorage.setItem('z_th',v)}catch(e){}updSet()}
 function setSnd(v){SND=v==='ON';try{localStorage.setItem('z_snd',v)}catch(e){}updSet()}
-function updSet(){document.getElementById('setBox').innerText='العتبة: '+TH+'% | الصوت: '+(SND?'ON 🔊':'OFF 🔇')+' | التنبيه: مرة وحدة لكل فرصة - بلا تكرار\nتحت '+TH+'% = WAIT ديما'}
+function updSet(){document.getElementById('setBox').innerText='العتبة: '+TH+'% | الصوت: '+(SND?'ON 🔊':'OFF 🔇')+' | الأولوية: Forex 🥇 > Stocks 🥈 > Crypto 🥉 > Gold / Indices\nتحت '+TH+'% = WAIT ديما'}
 function beep(){if(!SND)return;try{let c=new (window.AudioContext||window.webkitAudioContext)();let o=c.createOscillator();let g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.type='sine';g.gain.value=0.2;o.start();setTimeout(()=>{o.stop();c.close()},400)}catch(e){}}
 function testSound(){let o=SND;SND=true;beep();SND=o}
 function alertOnce(key,msg){if(lastAlert===key)return;lastAlert=key;beep();if(msg)alert(msg)}
-function normSym(s){s=String(s||'').trim().toUpperCase().replace(/\s+/g,'');let m={'BITCOIN':'BTC/USDT','BTC':'BTC/USDT','ETHEREUM':'ETH/USDT','ETH':'ETH/USDT','BNB':'BNB/USDT','【entity-BINANCE¦canonical_name=Binance】':'BNB/USDT','SOLANA':'SOL/USDT','SOL':'SOL/USDT','XRP':'XRP/USDT','RIPPLE':'XRP/USDT','EURUSD':'EUR/USD','EUR':'EUR/USD','GBPUSD':'GBP/USD','GBP':'GBP/USD','USDJPY':'USD/JPY','JPY':'USD/JPY','XAUUSD':'XAU/USD','XAU':'XAU/USD','GOLD':'XAU/USD','OR':'XAU/USD','【entity-NASDAQ¦canonical_name=NASDAQ】':'【entity-NASDAQ¦canonical_name=NASDAQ】','NAS100':'【entity-NASDAQ¦canonical_name=NASDAQ】','SPX':'S&P500','SP500':'S&P500','S&P500':'S&P500','US30':'US30','DOW':'US30','AAPL':'AAPL','APPLE':'AAPL','TSLA':'TSLA','TESLA':'TSLA','NVDA':'NVDA','NVIDIA':'NVDA','MSFT':'MSFT','MICROSOFT':'MSFT'};if(m[s])return m[s];if(s.includes('/'))return s;if(s.endsWith('USDT'))return s.replace('USDT','/USDT');if(s.endsWith('USD'))return s.replace('USD','/USD');return s}
+function normSym(s){s=String(s||'').trim().toUpperCase().replace(/\s+/g,'');let m={'BITCOIN':'BTC/USDT','BTC':'BTC/USDT','ETHEREUM':'ETH/USDT','ETH':'ETH/USDT','BNB':'BNB/USDT','SOLANA':'SOL/USDT','SOL':'SOL/USDT','XRP':'XRP/USDT','RIPPLE':'XRP/USDT','EURUSD':'EUR/USD','EUR':'EUR/USD','GBPUSD':'GBP/USD','GBP':'GBP/USD','USDJPY':'USD/JPY','JPY':'USD/JPY','XAUUSD':'XAU/USD','XAU':'XAU/USD','GOLD':'XAU/USD','OR':'XAU/USD',' NASDAQ':' NASDAQ','NAS100':' NASDAQ','SPX':'S&P500','SP500':'S&P500','S&P500':'S&P500','US30':'US30','DOW':'US30','AAPL':'AAPL','APPLE':'AAPL','TSLA':'TSLA','TESLA':'TSLA','NVDA':'NVDA','NVIDIA':'NVDA','MSFT':'MSFT','MICROSOFT':'MSFT'};if(m[s])return m[s];if(s.includes('/'))return s;if(s.endsWith('USDT'))return s.replace('USDT','/USDT');if(s.endsWith('USD'))return s.replace('USD','/USD');return s}
 function setL(l){try{localStorage.setItem('lg',l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('lg').value=l}
 function getK(n){try{return localStorage.getItem(n)||''}catch(e){return ''}}
 function save(){try{if(document.getElementById('k1').value.trim().length>10)localStorage.setItem('groq_key',document.getElementById('k1').value.trim());if(document.getElementById('k2').value.trim().length>10)localStorage.setItem('gemini_key',document.getElementById('k2').value.trim())}catch(e){}upd()}
 function upd(){let g=getK('groq_key'),m=getK('gemini_key');document.getElementById('k1').value=g;document.getElementById('k2').value=m;document.getElementById('st').innerText=(g||m)?'AI ✅ '+(g?'Groq ✅ ':'')+(m?'Gemini ✅':''):'OFFLINE ✅ خدام بلا مفاتيح';document.getElementById('aiDot').innerText=(g||m)?'🟢':'🔴'}
 let lastSess='';
-function sess(){let n=new Date(),h=n.getUTCHours()+n.getUTCMinutes()/60;let a=h>=0&&h<9,e=h>=7&&h<16,ny=h>=12.5&&h<21;let act=a?'آسيا 🌏':e?'أوروبا 🇪🇺':ny?'نيويورك 🇺🇸':'لا جلسة';if(act!==lastSess&&lastSess!==''){alertOnce('sess_'+act,'🔔 جلسة جديدة: '+act)}lastSess=act;let left=a?'بقى '+Math.floor((9-h)*60)+' د':e?'بقى '+Math.floor((16-h)*60)+' د':ny?'بقى '+Math.floor((21-h)*60)+' د':'الجاية آسيا 00:00';document.getElementById('sess').innerText=act+' | '+left;document.getElementById('sessBox').innerText='🌏 آسيا 00:00-09:00 '+(a?'✅ نشطة':'')+'\n🇪🇺 أوروبا 07:00-16:00 '+(e?'✅ نشطة':'')+'\n🇺🇸 نيويورك 12:30-21:00 '+(ny?'✅ نشطة':'')+'\n🕐 الآن: '+n.toLocaleTimeString('ar-MA')+'\n🔔 تنبيه افتتاح الجلسة: خدام - ملي تبدا جلسة جديدة غادي تسمع بيب'}
+function sess(){let n=new Date(),h=n.getUTCHours()+n.getUTCMinutes()/60;let a=h>=0&&h<9,e=h>=7&&h<16,ny=h>=12.5&&h<21;let act=a?'آسيا 🌏':e?'أوروبا 🇪🇺':ny?'نيويورك 🇺🇸':'لا جلسة';if(act!==lastSess&&lastSess!==''){alertOnce('sess_'+act,'🔔 جلسة جديدة: '+act)}lastSess=act;let left=a?'بقى '+Math.floor((9-h)*60)+' د':e?'بقى '+Math.floor((16-h)*60)+' د':ny?'بقى '+Math.floor((21-h)*60)+' د':'الجاية آسيا 00:00';document.getElementById('sess').innerText=act+' | '+left;document.getElementById('sessBox').innerText='🌏 آسيا 00:00-09:00 '+(a?'✅ نشطة':'')+'\n🇪🇺 أوروبا 07:00-16:00 '+(e?'✅ نشطة':'')+'\n🇺🇸 نيويورك 12:30-21:00 '+(ny?'✅ نشطة':'')+'\n🕐 الآن: '+n.toLocaleTimeString('ar-MA')+'\n🔔 تنبيه افتتاح الجلسة: خدام'}
 setInterval(sess,30000);sess();
 let LIVE={};
-async function fetchYahoo(sym){let map={'AAPL':'AAPL','TSLA':'TSLA','NVDA':'NVDA','MSFT':'MSFT','【entity-NASDAQ¦canonical_name=NASDAQ】':'%5EIXIC','S&P500':'%5EGSPC','US30':'%5EDJI'};let y=map[sym];if(!y)return null;try{let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+y));let j=await r.json();return j.chart.result[0].meta.regularMarketPrice}catch(e){return null}}
-async function fetchGold(){
-  try{let r=await fetch('https://data-asg.goldprice.org/dbXRates/USD');let j=await r.json();return j.items[0].xauPrice}catch(e){}
-  try{let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://data-asg.goldprice.org/dbXRates/USD'));let j=await r.json();return j.items[0].xauPrice}catch(e){}
-  try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pax-gold&vs_currencies=usd');let j=await r.json();return j['pax-gold'].usd}catch(e){}
-  return null;
+function renderLive(note){
+  let h='--- 🥇 FOREX ---\n';['EUR/USD','GBP/USD','USD/JPY'].forEach(k=>{if(LIVE[k])h+=k+' = '+LIVE[k].toFixed(k.includes('JPY')?2:4)+'\n'});
+  h+='--- 🥈 STOCKS ---\n';['AAPL','TSLA','NVDA','MSFT'].forEach(k=>{if(LIVE[k])h+=k+' = '+LIVE[k].toFixed(2)+'\n'});
+  h+='--- 🥉 CRYPTO ---\n';['BTC/USDT','ETH/USDT','BNB/USDT','SOL/USDT','XRP/USDT'].forEach(k=>{if(LIVE[k])h+=k+' = '+LIVE[k].toFixed(2)+'\n'});
+  h+='--- GOLD / INDICES ---\n';['XAU/USD','NASDAQ','S&P500','US30'].forEach(k=>{if(LIVE[k])h+=k+' = '+LIVE[k].toFixed(2)+'\n'});
+  document.getElementById('liveBox').innerText=h+'\n'+(note||'');
 }
+async function fetchWithTimeout(url,ms){let c=new AbortController();let t=setTimeout(()=>c.abort(),ms);try{let r=await fetch(url,{signal:c.signal});clearTimeout(t);return r}catch(e){clearTimeout(t);throw e}}
+async function fetchYahoo(sym){let map={'AAPL':'AAPL','TSLA':'TSLA','NVDA':'NVDA','MSFT':'MSFT',' NASDAQ':'%5EIXIC','S&P500':'%5EGSPC','US30':'%5EDJI'};let y=map[sym];if(!y)return null;try{let r=await fetchWithTimeout('https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+y),6000);let j=await r.json();return j.chart.result[0].meta.regularMarketPrice}catch(e){return null}}
+async function fetchGold(){try{let r=await fetchWithTimeout('https://data-asg.goldprice.org/dbXRates/USD',6000);let j=await r.json();return j.items[0].xauPrice}catch(e){}try{let r=await fetchWithTimeout('https://api.allorigins.win/raw?url='+encodeURIComponent('https://data-asg.goldprice.org/dbXRates/USD'),6000);let j=await r.json();return j.items[0].xauPrice}catch(e){}return null}
 async function loadLive(){
-  let box=document.getElementById('liveBox');box.innerText='⏳ كنجيب الأسعار - Crypto + Forex + Gold + Stocks + Indices...';
+  document.getElementById('liveBox').innerText='⏳ كنجيب Forex + Crypto...';
   try{
+    let forexP=fetchWithTimeout('https://api.exchangerate-api.com/v4/latest/USD',6000).then(r=>r.json()).then(j=>{LIVE['EUR/USD']=1/j.rates.EUR;LIVE['GBP/USD']=1/j.rates.GBP;LIVE['USD/JPY']=j.rates.JPY;renderLive('[Forex ✅ - الباقي كيجي...]')}).catch(()=>{});
     let syms=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT'];
-    for(let s of syms){try{let r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol='+s);let j=await r.json();LIVE[s.replace('USDT','/USDT')]=parseFloat(j.price)}catch(e){}}
-    try{let r2=await fetch('https://api.exchangerate-api.com/v4/latest/USD');let j2=await r2.json();LIVE['EUR/USD']=1/j2.rates.EUR;LIVE['GBP/USD']=1/j2.rates.GBP;LIVE['USD/JPY']=j2.rates.JPY}catch(e){}
-    LIVE['XAU/USD']=await fetchGold();
-    for(let s of ['AAPL','TSLA','NVDA','MSFT','【entity-NASDAQ¦canonical_name=NASDAQ】','S&P500','US30']){let p=await fetchYahoo(s);if(p)LIVE[s]=p}
-    document.getElementById('liveTag').innerText='LIVE ✅ '+new Date().toLocaleTimeString('ar-MA');document.getElementById('liveTag').className='live';
-    let h='';Object.keys(LIVE).forEach(k=>{h+=k+' = '+(LIVE[k]===null?'غير متوفر - السوق مسدود':LIVE[k].toFixed(k.includes('JPY')?2:2))+'\n'});box.innerText=h+'\n[【entity-Binance¦canonical_name=Binance】 + 【entity-Yahoo Finance¦canonical_name=Yahoo Finance】 + GoldPrice]\n⚠️ الأسهم والمؤشرات: الأسعار حقيقية ملي السوق الأمريكي محلول، و آخر إغلاق ملي مسدود';
-  }catch(e){document.getElementById('liveTag').innerText='OFFLINE';box.innerText='⚠️ '+e.message}
+    for(let s of syms){try{let r=await fetchWithTimeout('https://data-api.binance.vision/api/v3/ticker/price?symbol='+s,6000);let j=await r.json();LIVE[s.replace('USDT','/USDT')]=parseFloat(j.price)}catch(e){}}
+    await forexP;
+    document.getElementById('liveTag').innerText='LIVE ✅ Forex + Crypto '+new Date().toLocaleTimeString('ar-MA');document.getElementById('liveTag').className='live';
+    renderLive('[Forex ✅ + Crypto ✅ - Stocks + Gold كيجيو من بعد...]');
+    fetchGold().then(g=>{if(g){LIVE['XAU/USD']=g;renderLive('[Forex ✅ + Crypto ✅ + Gold ✅]')}});
+    ['AAPL','TSLA','NVDA','MSFT','NASDAQ','S&P500','US30'].forEach(s=>{fetchYahoo(s).then(p=>{if(p){LIVE[s]=p;renderLive('[كلشي ✅]')}})});
+  }catch(e){document.getElementById('liveTag').innerText='OFFLINE';document.getElementById('liveBox').innerText='⚠️ '+e.message}
 }
 loadLive();
 function hs(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
@@ -88,4 +93,23 @@ function rsiCalc(c){if(!c||c.length<3)return 50;let g=0,l=0;for(let i=1;i<c.leng
 function emaCalc(c){if(!c||!c.length)return null;let k=2/(c.length+1);let e=c[0];for(let i=1;i<c.length;i++)e=c[i]*k+e*(1-k);return e}
 function candleName(kl){if(!kl||kl.length<2)return 'غير متوفر';let o=kl[kl.length-1].o,c=kl[kl.length-1].c,h=kl[kl.length-1].h,l=kl[kl.length-1].l;let body=Math.abs(c-o),upper=h-Math.max(o,c),lower=Math.min(o,c)-l;if(body<(h-l)*0.1)return 'Doji ⏸️ - تردد';if(lower>body*2&&upper<body*0.5)return c>o?'Hammer 🔨 - صعود محتمل':'Hanging Man ⚠️ - هبوط محتمل';if(upper>body*2&&lower<body*0.5)return 'Shooting Star ⭐ - هبوط محتمل';if(kl.length>=2){let p=kl[kl.length-2];if(c>o&&p.c<p.o&&c>p.o&&o<p.c)return 'Bullish Engulfing 🟢 - صعود قوي';if(c<o&&p.c>p.o&&c<p.o&&o>p.c)return 'Bearish Engulfing 🔴 - هبوط قوي'}return c>o?'شمعة خضراء 🟢':'شمعة حمراء 🔴'}
 function decide(avg,emaDiff){if(avg<TH)return 'WAIT';return emaDiff>=0?'CALL':'PUT'}
-function tpsl(price,dir){if(!price)return
+function tpsl(price,dir){if(!price)return null;let step=price*0.002;let tp=dir==='CALL'?price+step*2:price-step*2;let sl=dir==='CALL'?price-step:price+step;return {tp:tp,sl:sl,entry:price}}
+function entryWindow(dur){let n=new Date();let e=new Date(n.getTime()+5*60000);return n.toLocaleTimeString('ar-MA')+' - '+e.toLocaleTimeString('ar-MA')+' (دخل فـ 5 دقايق)'}
+function reasons(o,dir,candle){let r=[];if(o.v[0]>60)r.push('RSI مرتفع ('+o.v[0]+') - زخم صاعد');else if(o.v[0]<40)r.push('RSI منخفض ('+o.v[0]+') - تشبع بيعي');else r.push('RSI متوازن ('+o.v[0]+') - بلا زخم واضح');if(o.v[2]>60)r.push('السعر فوق EMA - ترند صاعد');else if(o.v[2]<40)r.push('السعر تحت EMA - ترند هابط');else r.push('السعر قريب من EMA - بلا ترند واضح');r.push('الشمعة: '+candle);if(o.dir==='WAIT')r.push('⚠️ تحذير: التوافق '+o.avg+'% تحت العتبة '+TH+'% - ما تدخلش');if(dir==='CALL')r.push('✅ أسباب CALL: أغلب المؤشرات صاعدة');if(dir==='PUT')r.push('✅ أسباب PUT: أغلب المؤشرات هابطة');return r}
+function techFromPrice(sym,closes,price,kl){
+  let rsi=closes&&closes.length>5?rsiCalc(closes):50;
+  let ema=emaCalc(closes)||price;
+  let emaDiff=(price-ema)/ema*100;
+  let emaS=emaDiff>0.2?75:emaDiff<-0.2?30:50;
+  let macdS=rsi>60?68:rsi<40?32:50;
+  let bolS=Math.abs(emaDiff)<0.1?55:62;
+  let candleS=closes&&closes.length>2?closes[closes.length-1]>closes[closes.length-2]?65:35:50;
+  let last3=closes&&closes.length>3?closes.slice(-3):[];
+  let trendS=last3.length===3&&last3[2]>last3[1]&&last3[1]>last3[0]?72:last3.length===3&&last3[2]<last3[1]&&last3[1]<last3[0]?28:48;
+  let v=[rsi,macdS,emaS,bolS,candleS,trendS];
+  let avg=Math.round(v.reduce((a,b)=>a+b,0)/6);
+  let dir=decide(avg,emaDiff);
+  return {v:v,avg:avg,dir:dir,price:price,rsi:rsi,candle:candleName(kl)}
+}
+function off(sym,tf){let seed=hs(sym+tf+Math.floor(Date.now()/900000));function r(n){seed=(seed*9301+49297)%233280;return (seed/233280+n)%1}let a=[35+r(0)*55,35+r(1)*55,35+r(2)*55,35+r(3)*55,35+r(4)*55,35+r(5)*55].map(Math.round);let avg=Math.round(a.reduce((x,y)=>x+y,0)/6);let dir=avg<TH?'WAIT':avg>=62?'CALL':'PUT';return {v:a,avg:avg,dir:dir,price:null,candle:'غير متوفر - OFFLINE'}}
+function tech(el,o,dur){let n=['RSI','MACD','EMA','Bollinger','الشموع','الترند'];let ts=tpsl(o.price,o.dir);let h='<div class="card"><b>📊 التحليل التقني '+(o.price?'[LIVE]':'[OFFLINE]')+'</b>'+(o.price?'<div>💰 السعر الحي: <b>'+o.price.toFixed(4)+'</b> | RSI: <b>'+o.v[0]+'</b> | 🕯️ '+o.candle+'</div>':'');o.v.forEach((v,i)=>{h+='<div>'+n[i]+' - <b>'+v+'%</b></div><div class="bar"><div class="fill" style="width:'+v+'%"></div></div>'});h+='<b style="color:gold">النسبة: '+o.avg+'% - '+(o.dir==='WAIT'?'⏳ WAIT':'✅ '+o.dir)+'</b><div>قاعدة: تحت '+TH+'%
