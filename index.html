@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<title>ZAREG V44</title>
+<title>ZAREG V45</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#b45309;color:#fff;font-family:system-ui;padding:12px}
@@ -12,6 +12,7 @@ button{width:100%;padding:14px;border-radius:11px;font-weight:900;margin-top:7px
 .btn-green{color:#00ff88;border-color:#00ff88}
 .btn-red{color:#ff5555;border-color:#ff5555}
 .btn-cyan{color:#00e5ff;border-color:#00e5ff}
+.btn-gray{color:#ccc;border-color:#888}
 .box{background:#000;border-radius:9px;padding:10px;white-space:pre-wrap;line-height:1.8;min-height:60px}
 input,select{width:100%;padding:10px;border-radius:9px;background:#000;color:#fff;border:1px solid #666;margin:5px 0}
 #pv{max-width:100%;border-radius:9px;display:none;margin-top:7px}
@@ -19,6 +20,9 @@ input,select{width:100%;padding:10px;border-radius:9px;background:#000;color:#ff
 .fill{height:100%;background:gold;border-radius:9px}
 .row{display:flex;gap:7px}
 .row>*{flex:1}
+.set-title{font-size:18px;font-weight:900}
+.set-sub{font-size:12px;color:#ccc;margin:6px 0}
+.set-line{border-top:1px dashed #444;margin:12px 0}
 </style>
 </head>
 <body>
@@ -29,10 +33,21 @@ input,select{width:100%;padding:10px;border-radius:9px;background:#000;color:#ff
 <h3>نبض - واش JS باقي حي؟</h3>
 <div class="box" id="jsBox">...</div>
 <div class="box" id="heartBox">النبض: ...</div>
-<button onclick="document.getElementById('jsBox').innerText='V44 وصلات - الوقت: '+new Date().toLocaleTimeString('ar-MA')">جرب JS</button>
+<button onclick="document.getElementById('jsBox').innerText='V45 وصلات - الوقت: '+new Date().toLocaleTimeString('ar-MA')">جرب JS</button>
 </div>
 <div class="card">
-<h3>تنبيه تلقائي - كل 1-5 دقايق</h3>
+<button class="btn-cyan" onclick="toggleSet()" style="margin:0">⚙️ الإعدادات - ورك باش تفتح / تسد</button>
+<div id="setBox" style="display:none">
+<div class="set-title">🔊 معدات الصوت</div>
+<div class="set-sub">كولشي ديال الصوت مجموع هنا - فعلو مرة وحدة</div>
+<div class="box" id="sndBox">ورك فعل الصوت</div>
+<button onclick="unlockAudio()">فعل الصوت</button>
+<button onclick="beep3()">جرب 3 بيبات</button>
+<button onclick="vib()">جرب الاهتزاز</button>
+<button onclick="speakTest()">جرب النطق</button>
+<div class="set-line"></div>
+<div class="set-title">🔔 التنبيه التلقائي</div>
+<div class="set-sub">كل 1-5 دقايق - سكان تلقائي + بيبات إلا كانت فرصة قوية</div>
 <div class="row">
 <select id="autoMin"><option value="1">كل 1 دقيقة</option><option value="2">كل 2 دقايق</option><option value="3" selected>كل 3 دقايق</option><option value="5">كل 5 دقايق</option></select>
 <select id="autoMk"><option value="ALL">كل الأسواق</option><option selected>FOREX</option><option>STOCKS</option><option>CRYPTO</option></select>
@@ -41,14 +56,16 @@ input,select{width:100%;padding:10px;border-radius:9px;background:#000;color:#ff
 <button class="btn-green" onclick="startAuto()">شغل التنبيه التلقائي</button>
 <button class="btn-red" onclick="stopAuto()">وقف التنبيه التلقائي</button>
 <button class="btn-cyan" onclick="unlockAudio();beep3()">فعل الصوت + جرب البيبات</button>
+<div class="set-line"></div>
+<div class="set-title">🎯 عتبة الفرصة</div>
+<div class="set-sub">الفرصة القوية من شحال؟ دابا: <span id="thShow">75</span>%</div>
+<div class="row">
+<button class="btn-gray" onclick="setTH(65)">65% - بزاف الفرص</button>
+<button class="btn-green" onclick="setTH(75)">75% - متوازن</button>
+<button class="btn-red" onclick="setTH(85)">85% - غير القوية</button>
 </div>
-<div class="card">
-<h3>الصوت</h3>
-<div class="box" id="sndBox">ورك فعل الصوت</div>
-<button onclick="unlockAudio()">فعل الصوت</button>
-<button onclick="beep3()">جرب 3 بيبات</button>
-<button onclick="vib()">جرب الاهتزاز</button>
-<button onclick="speakTest()">جرب النطق</button>
+<button class="btn-gray" onclick="toggleSet()">سد الإعدادات</button>
+</div>
 </div>
 <div class="card">
 <h3>جلسات السوق - <span id="sess">...</span></h3>
@@ -87,17 +104,19 @@ input,select{width:100%;padding:10px;border-radius:9px;background:#000;color:#ff
 <div class="box" id="ir">...</div>
 <div id="it"></div>
 </div>
-<div style="text-align:center;font-size:11px;margin:15px">ZAREG V44 - تحليل فقط، ماشي نصيحة مالية. جرب فـ Demo.</div>
+<div style="text-align:center;font-size:11px;margin:15px">ZAREG V45 - تحليل فقط، ماشي نصيحة مالية. جرب فـ Demo.</div>
 <script>
 var TH=75,audioCtx=null,audioUnlocked=false,autoTimer=null,autoCount=0,lastAutoKey='';
 var MT='ME'+'TA';
 var FOREX=['EUR/USD','GBP/USD','USD/JPY','USD/CHF','USD/CAD','AUD/USD','NZD/USD','EUR/GBP','EUR/JPY','GBP/JPY','AUD/JPY','EUR/AUD','GBP/AUD','EUR/CAD'];
-var STOCKS=['AAPL','TSLA','NVDA','【entity-MSFT¦canonical_name=MSFT】',MT,'【entity-AMZN¦canonical_name=AMZN】','GOOGL','【entity-NFLX¦canonical_name=NFLX】','【entity-AMD¦canonical_name=AMD】','【entity-INTC¦canonical_name=INTC】'];
+var STOCKS=['AAPL','TSLA','NVDA',' MSFT',MT,' AMZN','GOOGL',' NFLX',' AMD',' INTC'];
 var CRYPTO=['BTC/USDT','ETH/USDT','BNB/USDT','SOL/USDT','XRP/USDT'];
-var PRIORITY=FOREX.concat(STOCKS).concat(CRYPTO).concat(['XAU/USD','【entity-NASDAQ¦canonical_name=NASDAQ】','S&P500','US30']);
+var PRIORITY=FOREX.concat(STOCKS).concat(CRYPTO).concat(['XAU/USD','NASDAQ','S&P500','US30']);
 window.onerror=function(m,s,l){var b=document.getElementById('jsBox');if(b)b.innerText='خطأ:\n'+m+'\nسطر: '+l;};
-function logJS(){try{document.getElementById('jsBox').innerText='JavaScript خدام - V44 وصلات\nForex: '+FOREX.length+' زوج | Stocks: '+STOCKS.length+' | Crypto: '+CRYPTO.length+'\nالوقت: '+new Date().toLocaleTimeString('ar-MA');}catch(e){}}
+function logJS(){try{document.getElementById('jsBox').innerText='JavaScript خدام - V45 وصلات\nForex: '+FOREX.length+' زوج | Stocks: '+STOCKS.length+' | Crypto: '+CRYPTO.length+'\nالوقت: '+new Date().toLocaleTimeString('ar-MA');}catch(e){}}
 function heart(){try{document.getElementById('heartBox').innerText='النبض: JS حي ✅ - '+new Date().toLocaleTimeString('ar-MA');}catch(e){}}
+function toggleSet(){try{var b=document.getElementById('setBox');b.style.display=(b.style.display==='none'?'block':'none');}catch(e){}}
+function setTH(v){TH=v;try{document.getElementById('thShow').innerText=v;document.getElementById('autoBox').innerText='عتبة جديدة: '+v+'% - ورك شغل التنبيه التلقائي';}catch(e){}}
 function unlockAudio(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC){document.getElementById('sndBox').innerText='المتصفح ما كيدعمش الصوت - جرب النطق';return}if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();audioUnlocked=true;document.getElementById('sndBox').innerText='الصوت تفعل - '+audioCtx.state;var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;o.type='sine';g.gain.value=0.3;o.start();setTimeout(function(){o.stop()},300);}catch(e){document.getElementById('sndBox').innerText='خطأ: '+e.message}}
 function beep3(){if(!audioUnlocked){unlockAudio();setTimeout(beep3,500);return}try{for(var i=0;i<3;i++){setTimeout(function(){try{var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;o.type='sine';g.gain.value=0.3;o.start();setTimeout(function(){o.stop()},300)}catch(e){}},i*450)}document.getElementById('sndBox').innerText='صيفطت 3 بيبات';try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}}catch(e){document.getElementById('sndBox').innerText='خطأ: '+e.message}}
 function vib(){try{if(navigator.vibrate){navigator.vibrate([300,100,300]);alert('الاهتزاز خدام!')}else alert('ما كيدعمش الاهتزاز')}catch(e){alert(e.message)}}
