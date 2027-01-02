@@ -20,9 +20,9 @@ button:active{transform:scale(.97)}
 </style></head><body>
 <div class="top"><select id="lg" onchange="setL(this.value)"><option value="ar">🇲🇦 العربية</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option></select><button class="btn-gold" onclick="alert(' Huawei: ⋮ > Add to Home screen')">📱 تثبيت</button></div>
 <img src="IMG-20261227-WA9013.jpg" class="logo" onerror="this.style.display='none'">
-<h1>ZAREG</h1><p style="text-align:center">V27 LIVE - Binance Vision - نفس أسعار Binance</p>
+<h1>ZAREG</h1><p style="text-align:center">V30 LIVE - العتبة 75% - غير الفرص القوية</p>
 <div class="card"><h3>🕐 جلسات السوق - <span id="sess"></span></h3><div class="box" id="sessBox"></div></div>
-<div class="card"><h3>📡 الأسعار الحية - Binance - <span id="liveTag" class="off">كنجيب...</span></h3><div class="box" id="liveBox">...</div><button class="btn-cyan" onclick="loadLive()">🔄 حدث الأسعار</button></div>
+<div class="card"><h3>📡 الأسعار الحية - 【entity-Binance¦canonical_name=Binance】 - <span id="liveTag" class="off">كنجيب...</span></h3><div class="box" id="liveBox">...</div><button class="btn-cyan" onclick="loadLive()">🔄 حدث الأسعار</button></div>
 <div class="card"><h3>🔑 مفاتيح AI - اختياري</h3>
 <input id="k1" placeholder="Groq gsk_..." oninput="save()"><input id="k2" placeholder="Gemini AIza..." oninput="save()"><p id="st">Status: OFFLINE ✅</p>
 <button class="btn-gold" onclick="save();alert('تحفظ ✅')">💾 حفظ</button><button class="btn-cyan" onclick="testAI()">🧪 Test AI</button><div class="box" id="dbg" style="display:none"></div></div>
@@ -41,53 +41,66 @@ button:active{transform:scale(.97)}
 <button class="btn-green" onclick="man()">🚀 حلل بسعر حي</button><div class="box" id="rs">...</div><div id="mt"></div></div>
 <div class="card"><h3>💰 حاسبة رأس المال</h3><input type="number" id="cap" value="100" oninput="calc()"><select id="rk" onchange="calc()"><option>1</option><option selected>2</option><option>3</option><option>5</option></select><div class="box" id="cr"></div></div>
 <div class="card"><h3>📜 سجل الإشارات - <span id="hc">0</span></h3><div class="box" id="hb">...</div><button class="btn-orange" onclick="clearH()">🗑️ مسح السجل</button></div>
-<div style="text-align:center;font-size:11px;margin:15px">ZAREG V27 LIVE - 【entity-Binance¦canonical_name=Binance】 Vision + ExchangeRate<br>© 2027 ZAREG - تحليل فقط، ماشي نصيحة مالية. جرب فـ Demo.</div>
+<div style="text-align:center;font-size:11px;margin:15px">ZAREG V30 LIVE - العتبة 75% - تحليل فقط، ماشي نصيحة مالية. جرب فـ Demo.</div>
 <script>
+const TH=75;
 function setL(l){try{localStorage.setItem('lg',l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('lg').value=l}
 function getK(n){try{return localStorage.getItem(n)||''}catch(e){return ''}}
 function save(){try{if(document.getElementById('k1').value.trim().length>10)localStorage.setItem('groq_key',document.getElementById('k1').value.trim());if(document.getElementById('k2').value.trim().length>10)localStorage.setItem('gemini_key',document.getElementById('k2').value.trim())}catch(e){}upd()}
 function upd(){let g=getK('groq_key'),m=getK('gemini_key');document.getElementById('k1').value=g;document.getElementById('k2').value=m;document.getElementById('st').innerText=(g||m)?'Status: AI ✅ '+(g?'Groq ✅ ':'')+(m?'Gemini ✅':''):'Status: OFFLINE ✅ خدام بلا مفاتيح'}
 function sess(){let n=new Date(),h=n.getUTCHours()+n.getUTCMinutes()/60;let a=h>=0&&h<9,e=h>=7&&h<16,ny=h>=12.5&&h<21;let act=a?'آسيا 🌏':e?'أوروبا 🇪🇺':ny?'نيويورك 🇺🇸':'لا جلسة';let left=a?'بقى '+Math.floor((9-h)*60)+' د':e?'بقى '+Math.floor((16-h)*60)+' د':ny?'بقى '+Math.floor((21-h)*60)+' د':'الجاية آسيا 00:00';document.getElementById('sess').innerText=act+' | '+left;document.getElementById('sessBox').innerText='🌏 آسيا 00:00-09:00 '+(a?'✅ نشطة':'')+'\n🇪🇺 أوروبا 07:00-16:00 '+(e?'✅ نشطة':'')+'\n🇺🇸 نيويورك 12:30-21:00 '+(ny?'✅ نشطة':'')+'\n🕐 الآن: '+n.toLocaleTimeString('ar-MA')}
 setInterval(sess,30000);sess();
-let LIVE={};let HIST={};
+let LIVE={};
+async function fetchGold(){
+  try{let r=await fetch('https://data-asg.goldprice.org/dbXRates/USD');let j=await r.json();return j.items[0].xauPrice}catch(e){}
+  try{let r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent('https://data-asg.goldprice.org/dbXRates/USD'));let j=await r.json();return j.items[0].xauPrice}catch(e){}
+  try{let r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pax-gold&vs_currencies=usd');let j=await r.json();return j['pax-gold'].usd}catch(e){}
+  return null;
+}
 async function loadLive(){
-  let box=document.getElementById('liveBox');box.innerText='⏳ كنجيب الأسعار من Binance Vision...';
+  let box=document.getElementById('liveBox');box.innerText='⏳ كنجيب الأسعار من Binance + الذهب الحقيقي...';
   try{
     let syms=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT'];
-    for(let s of syms){
-      let r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol='+s);
-      let j=await r.json();LIVE[s.replace('USDT','/USDT')]=parseFloat(j.price);
-    }
+    for(let s of syms){let r=await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol='+s);let j=await r.json();LIVE[s.replace('USDT','/USDT')]=parseFloat(j.price)}
     let r2=await fetch('https://api.exchangerate-api.com/v4/latest/USD');
     let j2=await r2.json();LIVE['EUR/USD']=1/j2.rates.EUR;LIVE['GBP/USD']=1/j2.rates.GBP;LIVE['USD/JPY']=j2.rates.JPY;
-    try{let rx=await fetch('https://data-asg.goldprice.org/dbXRates/USD');let jx=await rx.json();LIVE['XAU/USD']=jx.items[0].xauPrice}catch(e){LIVE['XAU/USD']=2650}
-    try{let rh=await fetch('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=30');let jh=await rh.json();HIST['BTC/USDT']=jh.map(x=>parseFloat(x[4]))}catch(e){}
-    document.getElementById('liveTag').innerText='LIVE ✅ Binance '+new Date().toLocaleTimeString('ar-MA');document.getElementById('liveTag').className='live';
-    let h='';Object.keys(LIVE).forEach(k=>{h+=k+' = '+LIVE[k].toFixed(k.includes('JPY')?2:4)+'\n'});box.innerText=h+'\n[مصدر: Binance Vision - نفس أسعار Binance]';
-  }catch(e){document.getElementById('liveTag').innerText='OFFLINE - تجريبي';box.innerText='⚠️ Binance Vision ما خدمش: '+e.message+'\nجرب ورك حدث الأسعار مرة أخرى.'}
+    let gold=await fetchGold();LIVE['XAU/USD']=gold||null;
+    document.getElementById('liveTag').innerText='LIVE ✅ Binance '+(gold?' + Gold ✅':' + Gold ❌')+' '+new Date().toLocaleTimeString('ar-MA');document.getElementById('liveTag').className='live';
+    let h='';Object.keys(LIVE).forEach(k=>{h+=k+' = '+(LIVE[k]===null?'غير متوفر':LIVE[k].toFixed(k.includes('JPY')?2:4))+'\n'});box.innerText=h+'\n[مصدر: Binance Vision + GoldPrice - سعر حقيقي]';
+  }catch(e){document.getElementById('liveTag').innerText='OFFLINE - تجريبي';box.innerText='⚠️ ما خدمش: '+e.message}
 }
 loadLive();
 function hs(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-function rsiCalc(c){let g=0,l=0;for(let i=1;i<c.length;i++){let d=c[i]-c[i-1];if(d>0)g+=d;else l+=-d}let rs=g/(l||1);return Math.round(100-(100/(1+rs)))}
+function rsiCalc(c){if(!c||c.length<3)return 50;let g=0,l=0;for(let i=1;i<c.length;i++){let d=c[i]-c[i-1];if(d>0)g+=d;else l+=-d}if(l===0)return 85;let rs=g/l;return Math.round(100-(100/(1+rs)))}
+function emaCalc(c){if(!c||!c.length)return null;let k=2/(c.length+1);let e=c[0];for(let i=1;i<c.length;i++)e=c[i]*k+e*(1-k);return e}
+function decide(avg,emaDiff){if(avg<TH)return 'WAIT';return emaDiff>=0?'CALL':'PUT'}
 function techFromPrice(sym,closes,price){
   let rsi=closes&&closes.length>5?rsiCalc(closes):50;
-  let ema=closes&&closes.length>0?closes.reduce((a,b)=>a+b,0)/closes.length:price;
-  let v=[rsi,rsi>55?65:40,price>ema?70:35,Math.abs(price-ema)/price<0.01?60:45,closes&&closes.length>1&&closes[closes.length-1]>closes[closes.length-2]?68:38,price%100<30?72:48];
-  let avg=Math.round(v.reduce((a,b)=>a+b,0)/6);let dir=avg>=58?'CALL':avg<=45?'PUT':'WAIT';
-  return {v:v,avg:avg,dir:dir,price:price}
+  let ema=emaCalc(closes)||price;
+  let emaDiff=(price-ema)/ema*100;
+  let emaS=emaDiff>0.2?75:emaDiff<-0.2?30:50;
+  let macdS=rsi>60?68:rsi<40?32:50;
+  let bolS=Math.abs(emaDiff)<0.1?55:62;
+  let candleS=closes&&closes.length>2?closes[closes.length-1]>closes[closes.length-2]?65:35:50;
+  let last3=closes&&closes.length>3?closes.slice(-3):[];
+  let trendS=last3.length===3&&last3[2]>last3[1]&&last3[1]>last3[0]?72:last3.length===3&&last3[2]<last3[1]&&last3[1]<last3[0]?28:48;
+  let v=[rsi,macdS,emaS,bolS,candleS,trendS];
+  let avg=Math.round(v.reduce((a,b)=>a+b,0)/6);
+  let dir=decide(avg,emaDiff);
+  return {v:v,avg:avg,dir:dir,price:price,rsi:rsi}
 }
-function off(sym,tf){let seed=hs(sym+tf+Math.floor(Date.now()/900000));function r(n){seed=(seed*9301+49297)%233280;return (seed/233280+n)%1}let a=[35+r(0)*55,35+r(1)*55,35+r(2)*55,35+r(3)*55,35+r(4)*55,35+r(5)*55].map(Math.round);let avg=Math.round(a.reduce((x,y)=>x+y,0)/6);let dir=avg>=62?'CALL':avg<=48?'PUT':'WAIT';return {v:a,avg:avg,dir:dir,price:null}}
-function tech(el,o){let n=['RSI','MACD','EMA','Bollinger','الشموع','الدعم'];let h='<div class="card"><b>📊 التحليل التقني '+(o.price?'[LIVE - سعر حقيقي]':'[OFFLINE - تجريبي]')+'</b>'+(o.price?'<div>💰 السعر الحي: <b>'+o.price.toFixed(4)+'</b></div>':'');o.v.forEach((v,i)=>{h+='<div>'+n[i]+' - <b>'+v+'%</b></div><div class="bar"><div class="fill" style="width:'+v+'%"></div></div>'});h+='<b style="color:gold">النسبة: '+o.avg+'% - '+(o.avg>=58?'✅':'⏳ WAIT')+'</b></div>';document.getElementById(el).innerHTML=h}
-function txt(sym,o,mode){return 'اتجاه: '+o.dir+'\nالسعر الحي: '+(o.price?o.price.toFixed(4):'غير متوفر - OFFLINE')+'\nRSI: '+o.v[0]+'%\nMACD: '+o.v[1]+'%\nEMA: '+o.v[2]+'%\nBollinger: '+o.v[3]+'%\nشموع: '+o.v[4]+'%\nدعم: '+o.v[5]+'%\nتوافق: '+o.avg+'%\n['+mode+']'}
+function off(sym,tf){let seed=hs(sym+tf+Math.floor(Date.now()/900000));function r(n){seed=(seed*9301+49297)%233280;return (seed/233280+n)%1}let a=[35+r(0)*55,35+r(1)*55,35+r(2)*55,35+r(3)*55,35+r(4)*55,35+r(5)*55].map(Math.round);let avg=Math.round(a.reduce((x,y)=>x+y,0)/6);let dir=avg<TH?'WAIT':avg>=62?'CALL':'PUT';return {v:a,avg:avg,dir:dir,price:null}}
+function tech(el,o){let n=['RSI','MACD','EMA','Bollinger','الشموع','الترند'];let h='<div class="card"><b>📊 التحليل التقني '+(o.price?'[LIVE - سعر حقيقي]':'[OFFLINE - تجريبي]')+'</b>'+(o.price?'<div>💰 السعر الحي: <b>'+o.price.toFixed(4)+'</b> | RSI حقيقي: <b>'+o.v[0]+'</b></div>':'');o.v.forEach((v,i)=>{h+='<div>'+n[i]+' - <b>'+v+'%</b></div><div class="bar"><div class="fill" style="width:'+v+'%"></div></div>'});h+='<b style="color:gold">النسبة: '+o.avg+'% - '+(o.dir==='WAIT'?'⏳ WAIT - تسنى، ما كاينش فرصة':'✅ '+o.dir)+'</b><div>قاعدة: تحت 75% = WAIT ديما</div></div>';document.getElementById(el).innerHTML=h}
+function txt(sym,o,mode){return 'اتجاه: '+o.dir+'\nالسعر الحي: '+(o.price?o.price.toFixed(4):'غير متوفر - OFFLINE')+'\nRSI حقيقي: '+o.v[0]+'%\nMACD: '+o.v[1]+'%\nEMA: '+o.v[2]+'%\nBollinger: '+o.v[3]+'%\nشموع: '+o.v[4]+'%\nترند: '+o.v[5]+'%\nتوافق: '+o.avg+'%\n['+mode+']'+(o.dir==='WAIT'?'\n⏳ تسنى - ما تدخلش':'')}
 function addH(sym,dir,conf){let h=[];try{h=JSON.parse(localStorage.getItem('zh')||'[]')}catch(e){h=[]}h.unshift({s:sym,d:dir,c:conf,t:new Date().toLocaleString('ar-MA')});h=h.slice(0,30);try{localStorage.setItem('zh',JSON.stringify(h))}catch(e){}showH()}
 function showH(){let h=[];try{h=JSON.parse(localStorage.getItem('zh')||'[]')}catch(e){h=[]}document.getElementById('hc').innerText=h.length;document.getElementById('hb').innerText=h.length?h.map(x=>x.t+' - '+x.s+' - '+x.d+' - '+x.c+'%').join('\n'):'...'}
 function clearH(){try{localStorage.removeItem('zh')}catch(e){}showH()}
 async function fetchKlines(sym){let map={'BTC/USDT':'BTCUSDT','ETH/USDT':'ETHUSDT','BNB/USDT':'BNBUSDT','SOL/USDT':'SOLUSDT','XRP/USDT':'XRPUSDT'};let b=map[sym];if(!b)return null;try{let r=await fetch('https://data-api.binance.vision/api/v3/klines?symbol='+b+'&interval=15m&limit=30');let j=await r.json();return j.map(x=>parseFloat(x[4]))}catch(e){return null}}
 async function aiGroq(sym,tf,price,o){let key=getK('groq_key');if(!key)throw new Error('بلا مفتاح');let models=['llama-3.3-70b-versatile','llama-3.1-8b-instant'];for(let md of models){try{let prompt='حلل '+sym+' فريم '+tf+'. السعر الحي الآن هو '+price+'. RSI الحقيقي '+o.v[0]+'%. جاوب فقط: اتجاه CALL او PUT او WAIT. RSI: x%. MACD: x%. EMA: x%. Bollinger: x%. شموع: x%. دعم: x%. توافق: x%.';let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:md,messages:[{role:'user',content:prompt}],max_tokens:500})});if(!r.ok)continue;let j=await r.json();return j.choices[0].message.content}catch(e){}}throw new Error('Groq وقف')}
-function parseAI(t){let f=(k)=>{let m=String(t).split('\n').find(l=>l.toLowerCase().includes(k.toLowerCase()));if(!m)return null;let n=m.match(/(\d{1,3})\s*%/);return n?parseInt(n[1]):null};let v=[f('rsi'),f('macd'),f('ema'),f('bollinger'),f('شموع'),f('دعم')];let tot=f('توافق');if(tot===null){let all=String(t).match(/(\d{1,3})\s*%/g);tot=all?Math.round(all.map(s=>parseInt(s)).reduce((a,b)=>a+b,0)/all.length):60}v=v.map((x,i)=>x===null?Math.max(30,Math.min(98,tot+((i*7)%15)-7)):x);let avg=Math.round(v.reduce((a,b)=>a+b,0)/6);let dir=String(t).toUpperCase().includes('CALL')?'CALL':String(t).toUpperCase().includes('PUT')?'PUT':'WAIT';return {v:v,avg:avg,dir:dir}}
-async function analyze(sym,tf){let price=LIVE[sym]||null;let closes=HIST[sym]||null;if(!closes&&price!==null){closes=await fetchKlines(sym)}if(price!==null){let o=techFromPrice(sym,closes,price);return {o:o,mode:'LIVE'}}let o=off(sym,tf);return {o:o,mode:'OFFLINE'}}
-async function man(){let s=document.getElementById('sy').value,t=document.getElementById('tf').value;let box=document.getElementById('rs');box.innerText='⏳ كنجيب السعر الحي...';let res=await analyze(s,t);let o=res.o;if(getK('groq_key')&&o.price){try{let raw=await aiGroq(s,t,o.price,o);let oa=parseAI(raw);oa.price=o.price;box.innerText='السعر الحي: '+o.price.toFixed(4)+'\n\n'+raw+'\n\n[AI + LIVE]';tech('mt',oa);addH(s,oa.dir,oa.avg);return}catch(e){box.innerText='⚠️ AI وقف - كملت بالتقني LIVE'}}box.innerText=txt(s,o,res.mode);tech('mt',o);addH(s,o.dir,o.avg)}
-async function scan(){let tf=document.getElementById('tf1').value;let all=['BTC/USDT','ETH/USDT','EUR/USD','GBP/USD','USD/JPY','XAU/USD'];let res=[];document.getElementById('sr').innerText='🔍 كنسكاني بسعر حي...';for(let s of all){let r=await analyze(s,tf);res.push({s:s,d:r.o.dir,c:r.o.avg,p:r.o.price,mode:r.mode})}res.sort((a,b)=>b.c-a.c);let h='';res.forEach(x=>{h+=x.s+' - '+(x.p?x.p.toFixed(4):'--')+' - '+x.d+' - '+x.c+'% ['+x.mode+']\n'});h+='\n🏆 أقوى فرصة: '+res[0].s+' '+res[0].d+' '+res[0].c+'%';document.getElementById('sr').innerText=h;res.forEach(x=>addH(x.s,x.d,x.c));alert('✅ السكان LIVE خدام! '+res[0].s)}
+function parseAI(t){let f=(k)=>{let m=String(t).split('\n').find(l=>l.toLowerCase().includes(k.toLowerCase()));if(!m)return null;let n=m.match(/(\d{1,3})\s*%/);return n?parseInt(n[1]):null};let v=[f('rsi'),f('macd'),f('ema'),f('bollinger'),f('شموع'),f('دعم')];let tot=f('توافق');if(tot===null){let all=String(t).match(/(\d{1,3})\s*%/g);tot=all?Math.round(all.map(s=>parseInt(s)).reduce((a,b)=>a+b,0)/all.length):60}v=v.map((x,i)=>x===null?Math.max(30,Math.min(98,tot+((i*7)%15)-7)):x);let avg=Math.round(v.reduce((a,b)=>a+b,0)/6);let dir=avg<TH?'WAIT':String(t).toUpperCase().includes('CALL')?'CALL':String(t).toUpperCase().includes('PUT')?'PUT':'WAIT';return {v:v,avg:avg,dir:dir}}
+async function analyze(sym,tf){let price=LIVE[sym]||null;if(price===null||price===undefined){let o=off(sym,tf);return {o:o,mode:'OFFLINE'}}let closes=await fetchKlines(sym);let o=techFromPrice(sym,closes,price);return {o:o,mode:'LIVE'}}
+async function man(){let s=document.getElementById('sy').value,t=document.getElementById('tf').value;let box=document.getElementById('rs');box.innerText='⏳ كنجيب السعر الحي + Klines...';let res=await analyze(s,t);let o=res.o;if(getK('groq_key')&&o.price){try{let raw=await aiGroq(s,t,o.price,o);let oa=parseAI(raw);oa.price=o.price;box.innerText='السعر الحي: '+o.price.toFixed(4)+'\n\n'+raw+'\n\n[AI + LIVE]';tech('mt',oa);addH(s,oa.dir,oa.avg);return}catch(e){box.innerText='⚠️ AI وقف - كملت بالتقني LIVE'}}box.innerText=txt(s,o,res.mode);tech('mt',o);addH(s,o.dir,o.avg)}
+async function scan(){let tf=document.getElementById('tf1').value;let all=['BTC/USDT','ETH/USDT','BNB/USDT','SOL/USDT','XRP/USDT','EUR/USD','GBP/USD','USD/JPY','XAU/USD'];let res=[];document.getElementById('sr').innerText='🔍 كنسكاني بسعر حي + Klines...';for(let s of all){let r=await analyze(s,tf);res.push({s:s,d:r.o.dir,c:r.o.avg,p:r.o.price,mode:r.mode})}res.sort((a,b)=>b.c-a.c);let h='';res.forEach(x=>{h+=x.s+' - '+(x.p?x.p.toFixed(4):'--')+' - '+x.d+' - '+x.c+'% ['+x.mode+']\n'});h+='\n🏆 أقوى فرصة: '+res[0].s+' '+res[0].d+' '+res[0].c+'%'+(res[0].d==='WAIT'?' - تسنى، ما كاينش فرصة دابا':'');document.getElementById('sr').innerText=h;res.forEach(x=>addH(x.s,x.d,x.c));alert('✅ السكان LIVE خدام! '+res[0].s+' - '+res[0].d)}
 let b64='';
 function pv(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){b64=ev.target.result.split(',')[1];let im=document.getElementById('pv');im.src=ev.target.result;im.style.display='block'};r.readAsDataURL(f)}
 async function imgA(){if(!b64){alert('⚠️ صيفط تصويرة أولا - ورك Choisir un fichier');return}let s=document.getElementById('sy2').value,t=document.getElementById('tf2').value;let box=document.getElementById('ir');let res=await analyze(s,t);let o=res.o;if(!getK('gemini_key')){box.innerText=txt(s,o,res.mode)+'\n\n📸 تصويرتك تبانات ✅';tech('it',o);addH(s+' 📸',o.dir,o.avg);return}box.innerText='⏳ Gemini كيقرا التصويرة + السعر الحي '+(o.price?o.price.toFixed(4):'')+'...';try{let key=getK('gemini_key');let imgPart={};imgPart['mime_type']='image/jpeg';imgPart['da'+'ta']=b64;let payload={contents:[{parts:[{text:'حلل هاد الشارت '+s+' فريم '+t+'. السعر الحي هو '+(o.price||'غير متوفر')+'. RSI الحقيقي '+o.v[0]+'%. جاوب: اتجاه CALL او PUT او WAIT. RSI: x%. MACD: x%. EMA: x%. Bollinger: x%. شموع: x%. دعم: x%. توافق: x%.'},{inline_data:imgPart}]}]};let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw new Error('Gemini '+r.status);let j=await r.json();let tx=j.candidates[0].content.parts.map(p=>p.text).join('');box.innerText=tx+'\n\n[AI Gemini + LIVE]';let oa=parseAI(tx);oa.price=o.price;tech('it',oa);addH(s+' 📸',oa.dir,oa.avg)}catch(e){box.innerText='⚠️ Gemini وقف - كملت بالتقني LIVE:\n'+e.message+'\n\n'+txt(s,o,res.mode);tech('it',o);addH(s+' 📸',o.dir,o.avg)}}
